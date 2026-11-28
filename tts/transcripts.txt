@@ -1,0 +1,17 @@
+tts/c/bf_emma/l1.wav | Inside your arteries, right now, blood is rushing past.
+tts/c/bf_emma/l10.wav | The second, diastolic, is the lowest when your heart relaxes between beats.
+tts/c/bf_emma/l11.wav | A reading of 140 over 90 or higher, checked by a healthcare professional, counts as high. At home, it's 105 over 85 or higher.
+tts/c/bf_emma/l12.wav | Your risk goes up as you get older, if close relatives have high blood pressure and if you have a black African, black Caribbean or South Asian background.
+tts/c/bf_emma/l13.wav | Too much salt, being overweight, smoking, drinking too much alcohol and long term stress can all raise it too.
+tts/c/bf_emma/l14.wav | The good news is that small changes help. Cut down on salt. Aim for 150 minutes of exercise a week. Keep alcohol under 14 units a week and don't smoke.
+tts/c/bf_emma/l15.wav | If you're faulty or over and haven't had a check for more than five years, get one at a pharmacy or your GP surgery.
+tts/c/bf_emma/l16.wav | This video is general information, not medical advice. If you're worried, speak to your GP or pharmacist.
+tts/c/bf_emma/l17.wav | Follow the ICBO Healthcare Professionals Network, IHPN UK, for more short health guides.
+tts/c/bf_emma/l2.wav | Every heartbeat pushes it against the R3 walls. That push is your blood pressure.
+tts/c/bf_emma/l3.wav | When the push stays too high, it puts extra strain on your blood vessels, your heart and organs like your brain, kidneys and eyes.
+tts/c/bf_emma/l4.wav | and high blood pressure usually has no symptoms. You can feel completely fine.
+tts/c/bf_emma/l5.wav | The only way to know is to get it checked, at a pharmacy or your GP surgery.
+tts/c/bf_emma/l6.wav | If you have a black African or black Caribbean background, your risk is higher. So, know your numbers.
+tts/c/bf_emma/l7.wav | Follow the Igbo Healthcare Professionals Network, IHPN UK and watch the full video at ihpnuk.github.io
+tts/c/bf_emma/l8.wav | A blood pressure reading has two numbers.
+tts/c/bf_emma/l9.wav | The first, systolic, is the highest pressure when your heart pumps blood around your body.
