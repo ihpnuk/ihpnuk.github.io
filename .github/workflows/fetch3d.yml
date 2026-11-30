@@ -1,0 +1,27 @@
+name: fetch3d
+on:
+  push:
+    branches: [claude/project-thread-b5lycz]
+    paths: [video3d/assets/fetch.txt]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p video3d/assets/nih
+          cd video3d/assets/nih
+          curl -sL -A "Mozilla/5.0" "https://3d.nih.gov/entries/download/22787/1.01" -o page.html
+          curl -sL -A "Mozilla/5.0" "https://3d.nih.gov/entries/3DPX-022787" -o entry.html
+          grep -oE 'https?://[^"'"'"' ]+\.(glb|stl|obj|zip|x3d|wrl|png)[^"'"'"' ]*' page.html entry.html | sort -u > links.txt || true
+          grep -oE '"[^"]*(glb|stl|download)[^"]*"' page.html | sort -u | head -50 > hrefs.txt || true
+          cat links.txt hrefs.txt
+          n=0; for u in $(cut -d: -f2- links.txt | grep -iE '\.(glb|stl)' | head -4); do n=$((n+1)); curl -sL -A "Mozilla/5.0" "$u" -o model_$n.$(echo $u | grep -oiE '(glb|stl)' | tail -1); done
+          ls -la
+      - run: |
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add video3d/assets; git commit -m "NIH heart model fetch" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -q origin claude/project-thread-b5lycz && git push -q origin HEAD:claude/project-thread-b5lycz && exit 0; sleep 7; done
