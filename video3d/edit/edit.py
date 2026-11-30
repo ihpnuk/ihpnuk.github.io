@@ -14,52 +14,64 @@ def shot(name):
     open(f'{W}/{name}.txt','w').write(''.join(f"file '{c}'\n" for c in ch))
     run(f"ffmpeg -v error -y -f concat -safe 0 -i {W}/{name}.txt -vf \"scale=1080:1920:flags=lanczos,minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,eq=contrast=1.04:saturation=0.92:gamma=1.02,vignette=PI/5\" -c:v libx264 -crf 15 -pix_fmt yuv420p {m}")
     return m
-caps={
-1:["Inside your <em>arteries</em>","right now","blood is <em>rushing</em> past"],
-2:["Every <em>heartbeat</em>","pushes it against","the walls of your <em>arteries</em>","That push is your","<em>blood pressure</em>"],
-3:["When the push","stays <em>too high</em>","it puts extra <em>strain</em>","on your blood vessels","your <em>heart</em>","<em>brain</em>, <em>kidneys</em> and <em>eyes</em>"],
-4:["High blood pressure","usually has <em>no symptoms</em>","You can feel","completely <em>fine</em>"],
-5:["The only way to know:","get it <em>checked</em>","at a <em>pharmacy</em>","or your <em>GP surgery</em>"],
-6:["<em>Black African</em> or","<em>Black Caribbean</em> background?","Your risk is <em>higher</em>","Know your <em>numbers</em>"],
-8:["A reading has","<em>two numbers</em>"],
-}
-REEL=[(1,'fly',None),(2,'pulse',None),(3,'high',None),(4,'calm',None),(5,'back',None),(6,'wall',None),(7,'fly','end&s=reel&c=1')]
-WEB=[(1,'fly',None),(2,'pulse',None),(3,'high',None),(4,'calm',None),
-     (8,'back','nums&s=1'),(9,'back','nums&s=1'),(10,'back','nums&s=1'),(11,'back','nums&s=2'),
-     (12,'wall','risk&s=1'),(13,'wall','risk&s=2'),(14,'calm','tips'),(15,'fly','check'),(16,'pulse','disc'),(17,'fly','end&s=web&c=1')]
+E=lambda x:'<em>'+x+'</em>'
+REEL=[
+('v1','heart_beat',0,["Every "+E("heartbeat"),"pushes blood out","into your "+E("arteries")]),
+('v2','fly',0,["That push against","the artery walls","is your "+E("blood pressure")]),
+('v3','xsec_healthy',0,["Healthy arteries","are "+E("stretchy"),"They give a little","with every beat"]),
+('v4','xsec_morph',0,["But when pressure","stays "+E("too high")+" for years","the walls get",E("stiff")+" and "+E("narrow"),"and "+E("fatty material"),"can build up"]),
+('v5','heart_big',0,["Your heart has to",E("work harder"),"and your risk of",E("heart attack")+" or "+E("stroke"),"goes up"]),
+('v6','calm',0,["Most people","feel "+E("nothing"),"It usually has",E("no symptoms")]),
+('v7','pulse',0,[E("Black African")+" or",E("Black Caribbean")+" background?","Your risk is "+E("higher"),"Get checked at a",E("pharmacy")+" or "+E("GP surgery")]),
+('l7','plaque',0,["Follow the",E("Igbo Healthcare"),E("Professionals Network"),E("IHPN-UK"),"Full video:",E("ihpnuk.github.io")],'end&s=reel&c=1'),
+]
+WEB=[
+('v1','heart_beat',0,["Every "+E("heartbeat"),"pushes blood out","into your "+E("arteries")]),
+('v8','heart_beat',2,["Each heartbeat has",E("two moments"),"As your heart "+E("squeezes"),"pressure "+E("peaks"),"The top number:",E("systolic")]),
+('v9','heart_beat',5,["As your heart "+E("relaxes"),"pressure falls","to its "+E("lowest"),"The bottom number:",E("diastolic")]),
+('v10','fly',0,[E("140/90")+" or higher","at a check","counts as "+E("high"),"At home:",E("135/85")+" or higher"]),
+('v11','xsec_healthy',0,["Healthy arteries",E("stretch")+" with each beat","then "+E("spring back")]),
+('v12','xsec_morph',0,["Years of high pressure",E("damage")+" artery walls","They lose","their "+E("stretchiness"),E("stiffer")+" and "+E("narrower"),"easier for "+E("fatty material"),"to build up"]),
+('v13','plaque',0,["A narrowed artery","to the "+E("brain"),"blocked, or bursts","can cause a "+E("stroke"),"It can also harm","your "+E("kidneys")+" and "+E("eyes")]),
+('v14','heart_big',0,["Your heart",E("works harder"),"and can become",E("enlarged"),"The good news:","it can be "+E("controlled"),"even "+E("reversed"),"when pressure comes down"]),
+('v15','calm',0,["Why don't more people","know they have it?","It usually has",E("no symptoms"),"You can feel","completely "+E("fine")]),
+('v16','pulse',0,["Clinic readings","can run "+E("high"),"if you're "+E("nervous"),"Your GP may ask you","to check "+E("at home"),"at least "+E("2 readings"),E("morning")+" and "+E("evening"),"over a few days"]),
+('v17','xsec_stiff',0,["Higher risk:",E("getting older"),E("close relatives")+" with it",E("Black African")+",",E("Black Caribbean"),"or "+E("South Asian")+" background"]),
+('v18','xsec_healthy',3,["Lowering it",E("even a little")+" helps","Cut down on "+E("salt"),E("150 minutes"),"of exercise a week","alcohol under "+E("14 units"),"and "+E("don't smoke")]),
+('l15','heart_beat',4,[E("40 or over")+"?","Not checked","for "+E("5 years")+"?","Get checked at a",E("pharmacy")+" or "+E("GP surgery")]),
+('l16','calm',3,["General information","not medical advice","Worried? Speak to","your "+E("GP")+" or "+E("pharmacist")]),
+('l17','fly',3,["Follow the",E("Igbo Healthcare"),E("Professionals Network"),E("IHPN-UK"),"for more health guides"],'end&s=web&c=1'),
+]
 TL=REEL if MODE=='reel' else WEB
 # overlays
-jobs=[];plan=[]
-for i,(ln,sh,card) in enumerate(TL):
-    d=dur(f'{VO}/l{ln}.wav');L=PAD_IN+d+PAD_OUT
-    items=[]
-    if card:
-        n='card_'+re.sub('[^a-z0-9]','_',card);jobs.append([n,'m='+card.replace('&s','&s')]);items.append((n,0,L))
-    else:
-        jobs.append(['base','m=base']);items.append(('base',0,L))
-        cs=caps[ln];plain=[re.sub('<[^>]+>','',c) for c in cs];tot=sum(len(p) for p in plain);t=PAD_IN
-        for k,c in enumerate(cs):
-            seglen=d*len(plain[k])/tot;n=f'cap_{ln}_{k}';jobs.append([n,'m=cap&t='+urllib.parse.quote(c)])
-            items.append((n,t,(t+seglen) if k<len(cs)-1 else L-0.1));t+=seglen
-    plan.append(dict(ln=ln,shot=sh,L=L,items=items,card=bool(card)))
+jobs=[['base','m=base']];plan=[]
+for i,row in enumerate(TL):
+    vo,sh,off,cs=row[:4];end=row[4] if len(row)>4 else None
+    d=dur(f'{VO}/{vo}.wav');L=PAD_IN+d+(2.4 if end else PAD_OUT)
+    items=[('base',0,L)]
+    plain=[re.sub('<[^>]+>','',c) for c in cs];tot=sum(len(p) for p in plain);t=PAD_IN
+    for k,c in enumerate(cs):
+        seglen=d*len(plain[k])/tot;n=f'cap_{vo}_{k}';jobs.append([n,'m=cap&t='+urllib.parse.quote(c)])
+        items.append((n,t,(t+seglen) if k<len(cs)-1 else (PAD_IN+d+0.15 if end else L-0.1)));t+=seglen
+    if end:
+        n='card_'+re.sub('[^a-z0-9]','_',end);jobs.append([n,'m='+end]);items.append((n,L-2.2,L+1))
+    plan.append(dict(vo=vo,shot=sh,off=off,L=L,items=items))
 json.dump(jobs,open(f'{W}/ovjobs.json','w'))
 run(f"cd {HERE} && node shot.cjs {W}/ovjobs.json {W}/ov")
 # segments
 segs=[]
 for i,p in enumerate(plan):
     o=f'{W}/seg/{MODE}_{i:02d}.mp4';segs.append((o,p['L']))
-    ins=[];fil=[]
-    if p['shot']=='end':
-        base=f"color=c=white:s=1080x1920:r={FPS}:d={p['L']:.3f}"
-        ins.append(f"-f lavfi -i {base}")
-        src='[0:v]'
-    else:
-        m=shot(p['shot']);sd=dur(m);sp=max(1.0,p['L']/(sd-0.1))
-        ins.append(f"-i {m}");blur=',gblur=sigma=9,eq=brightness=-0.05' if p['card'] else ''
-        fil.append(f"[0:v]setpts={sp:.4f}*PTS,trim=duration={p['L']:.3f},setpts=PTS-STARTPTS{blur}[b0]");src='[b0]'
+    m=shot(p['shot']);sd=dur(m);avail=sd-p['off']-0.1;sp=max(1.0,p['L']/avail)
+    ins=[f"-i {m}"];fil=[f"[0:v]trim=start={p['off']},setpts=PTS-STARTPTS,setpts={sp:.4f}*PTS,trim=duration={p['L']:.3f},setpts=PTS-STARTPTS[b0]"];src='[b0]'
     for k,(n,a,b) in enumerate(p['items']):
-        ins.append(f"-i {W}/ov/{n}.png");j=k+1
-        fil.append(f"{src}[{j}:v]overlay=0:0:enable='between(t,{a:.3f},{b:.3f})'[o{j}]");src=f'[o{j}]'
+        j=k+1
+        if n.startswith('card_'):
+            ins.append(f"-loop 1 -t {p['L']:.3f} -i {W}/ov/{n}.png")
+            fil.append(f"[{j}:v]format=rgba,fade=t=in:st={a:.3f}:d=0.35:alpha=1[c{j}]");fil.append(f"{src}[c{j}]overlay=0:0:enable='gte(t,{a:.3f})'[o{j}]")
+        else:
+            ins.append(f"-i {W}/ov/{n}.png");fil.append(f"{src}[{j}:v]overlay=0:0:enable='between(t,{a:.3f},{b:.3f})'[o{j}]")
+        src=f'[o{j}]'
     fil.append(f"{src}format=yuv420p[v]")
     run(f"ffmpeg -v error -y {' '.join(ins)} -filter_complex \"{';'.join(fil)}\" -map [v] -t {p['L']:.3f} -r {FPS} -c:v libx264 -crf 16 {o}")
 # join with 0.3 s crossfades
@@ -72,7 +84,7 @@ for k,(s,L) in enumerate(segs[1:],1):
 starts=[];t=0
 for k,(s,L) in enumerate(segs):starts.append(t+PAD_IN);t+=L-XF
 total=dur(cur)
-ai=' '.join(f"-i {VO}/l{p['ln']}.wav" for p in plan)
+ai=' '.join(f"-i {VO}/{p['vo']}.wav" for p in plan)
 af=';'.join(f"[{k}:a]adelay={int(starts[k]*1000)}|{int(starts[k]*1000)}[a{k}]" for k in range(len(plan)))
 mix=''.join(f'[a{k}]' for k in range(len(plan)))
 hb=f"-f lavfi -i \"aevalsrc='0.5*sin(2*PI*55*t)*(exp(-pow(mod(t,0.8333)-0.05,2)/0.0006)+0.7*exp(-pow(mod(t,0.8333)-0.27,2)/0.0006))':s=48000:d={total:.2f}\" -f lavfi -i \"anoisesrc=c=brown:a=0.02:d={total:.2f}:r=48000\""
