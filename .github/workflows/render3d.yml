@@ -38,7 +38,8 @@ jobs:
           sudo apt-get -qq update >/dev/null; sudo apt-get -qq install -y ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 >/dev/null
           pip install -q bpy==5.3.0
           read W H S < <(python3 -c "import json;j=json.load(open('video3d/jobs.json'));print(j['W'],j['H'],j['S'])")
-          python video3d/render.py ${{ matrix.shot }} ${{ matrix.a }} ${{ matrix.b }} $W $H $S frames > log.txt 2>&1 || (tail -40 log.txt; exit 1)
+          SC=render.py; case ${{ matrix.shot }} in heart*) SC=heart.py;; xsec*) SC=xsec.py;; esac
+          python video3d/$SC ${{ matrix.shot }} ${{ matrix.a }} ${{ matrix.b }} $W $H $S frames > log.txt 2>&1 || (tail -40 log.txt; exit 1)
           mkdir -p video3d/out
           ffmpeg -v error -y -framerate 12 -start_number ${{ matrix.a }} -i frames/${{ matrix.shot }}_%04d.png -c:v libx264 -crf 12 -pix_fmt yuv420p video3d/out/${{ matrix.shot }}_$(printf %04d ${{ matrix.a }}).mp4
       - run: |

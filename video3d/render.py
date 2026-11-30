@@ -12,6 +12,7 @@ P=dict(  # per-shot settings
  pulse =dict(cam=(0.2,-0.1), camv=0.15,look=(88,2,176), flow=1.6, pulse=0.07,  focus=4.2, f=1.8),
  high  =dict(cam=(1.2,-0.6), camv=0.25,look=(84,10,160),flow=3.6, pulse=0.13,  focus=3.0, f=1.6, hot=1),
  wall  =dict(cam=(1.9,0.2),  camv=0.35,look=(90,0,128), flow=2.0, pulse=0.05,  focus=1.4, f=1.4),
+ plaque=dict(cam=(0.5,-0.3),camv=0.55,look=(87,5,168),flow=1.4, pulse=0.02,  focus=3.5, f=2.0, plq=1),
  calm  =dict(cam=(-0.3,0.4), camv=0.35,look=(88,-3,184),flow=0.9, pulse=0.03,  focus=4.5, f=2.0),
  back  =dict(cam=(0.0,0.0),  camv=-0.5,look=(90,0,180), flow=1.2, pulse=0.03,  focus=0.6, f=1.2),
 )[SHOT]
@@ -27,7 +28,7 @@ bpy.ops.object.shade_smooth()
 m=bpy.data.materials.new('wall');nt=m.node_tree if m.node_tree else None
 m.use_nodes=True;nt=m.node_tree;p=nt.nodes['Principled BSDF']
 p.inputs['Subsurface Weight'].default_value=0.35;p.inputs['Subsurface Radius'].default_value=(1.0,0.25,0.15);p.inputs['Subsurface Scale'].default_value=0.3
-p.inputs['Roughness'].default_value=0.2;p.inputs['Coat Weight'].default_value=0.7;p.inputs['Coat Roughness'].default_value=0.06
+p.inputs['Roughness'].default_value=0.3;p.inputs['Coat Weight'].default_value=0.35;p.inputs['Coat Roughness'].default_value=0.12
 n=nt.nodes.new('ShaderNodeTexNoise');n.inputs['Scale'].default_value=0.35;n.inputs['Detail'].default_value=6;coords(nt,n)
 cr=nt.nodes.new('ShaderNodeValToRGB');
 hot=P.get('hot',0)
@@ -44,6 +45,22 @@ nt.links.new(n2.outputs['Fac'],mx.inputs[0]);nt.links.new(vr.outputs[0],mx.input
 b=nt.nodes.new('ShaderNodeBump');b.inputs['Strength'].default_value=0.45;b.inputs['Distance'].default_value=0.05
 nt.links.new(mx.outputs[0],b.inputs['Height']);nt.links.new(b.outputs['Normal'],p.inputs['Normal'])
 tube.data.materials.append(m)
+# ---- fatty plaque patches (plaque shot)
+if P.get('plq'):
+    pm_=bpy.data.materials.new('plq');pm_.use_nodes=True;q=pm_.node_tree.nodes['Principled BSDF']
+    q.inputs['Subsurface Weight'].default_value=0.7;q.inputs['Subsurface Radius'].default_value=(1,.7,.3);q.inputs['Roughness'].default_value=0.32;q.inputs['Coat Weight'].default_value=0.3
+    pnt=pm_.node_tree;ptc=pnt.nodes.new('ShaderNodeTexCoord');pn=pnt.nodes.new('ShaderNodeTexNoise');pn.inputs['Scale'].default_value=3;pn.inputs['Detail'].default_value=10
+    pnt.links.new(ptc.outputs['Object'],pn.inputs['Vector']);pr=pnt.nodes.new('ShaderNodeValToRGB')
+    pr.color_ramp.elements[0].color=(0.62,0.36,0.10,1);pr.color_ramp.elements[1].color=(0.92,0.74,0.30,1)
+    pnt.links.new(pn.outputs['Fac'],pr.inputs['Fac']);pnt.links.new(pr.outputs['Color'],q.inputs['Base Color'])
+    pn2=pnt.nodes.new('ShaderNodeTexNoise');pn2.inputs['Scale'].default_value=25;pn2.inputs['Detail'].default_value=12;pnt.links.new(ptc.outputs['Object'],pn2.inputs['Vector'])
+    pb=pnt.nodes.new('ShaderNodeBump');pb.inputs['Strength'].default_value=0.6;pnt.links.new(pn2.outputs['Fac'],pb.inputs['Height']);pnt.links.new(pb.outputs['Normal'],q.inputs['Normal'])
+    rs=random.Random(5)
+    for k in range(18):
+        a=rs.uniform(0,6.283);y=rs.uniform(-30,1)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=48,ring_count=24,radius=rs.uniform(0.7,1.2),location=(3.0*math.cos(a),y,3.0*math.sin(a)))
+        ob=bpy.context.object;ob.scale=(0.42,rs.uniform(1.6,2.6),1.3);ob.rotation_euler=Euler((0,-a,0))
+        dm=ob.modifiers.new('d','DISPLACE');dm.texture=tx;dm.strength=0.35;dm.texture_coords='GLOBAL';ob.data.materials.append(pm_);bpy.ops.object.shade_smooth()
 # ---- red blood cell (biconcave disc)
 def rbc_mesh():
     bm=bmesh.new();prof=[];N=30
@@ -69,7 +86,7 @@ def mat(name,col,ssw,ssr,rough,coat,emis=0):
     q.inputs['Subsurface Scale'].default_value=0.15;q.inputs['Roughness'].default_value=rough;q.inputs['Coat Weight'].default_value=coat;q.inputs['Coat Roughness'].default_value=0.12
     if emis: q.inputs['Emission Color'].default_value=col;q.inputs['Emission Strength'].default_value=emis
     return mm
-rme=rbc_mesh();rme.materials.append(mat('rbc',(0.40,0.008,0.018,1),0.55,(1.0,0.10,0.06),0.28,0.45))
+rme=rbc_mesh();rme.materials.append(mat('rbc',(0.40,0.008,0.018,1),0.6,(1.0,0.10,0.06),0.55,0.04))
 # white blood cell: bumpy pale sphere; platelets: small irregular pale discs
 bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=5,radius=0.42);wbc=bpy.context.object
 wt=bpy.data.textures.new('wb','VORONOI');wt.noise_scale=0.12
