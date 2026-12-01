@@ -3,7 +3,7 @@
 import json,os,subprocess,sys,re,urllib.parse,glob
 W=sys.argv[1];MODE=sys.argv[2];HERE=os.path.dirname(os.path.abspath(__file__))
 OUT=os.path.join(HERE,'..','out');VO=os.path.join(W,'vo');os.makedirs(f'{W}/ov',exist_ok=True);os.makedirs(f'{W}/seg',exist_ok=True)
-def run(c):subprocess.run(c,shell=True,check=True)
+def run(c):subprocess.run(c.replace("ffmpeg ","ffmpeg -nostdin ",1),shell=True,check=True,stdin=subprocess.DEVNULL)
 def dur(f):return float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f],capture_output=True,text=True).stdout)
 FPS=30;PAD_IN=0.35;PAD_OUT=0.45
 # shot masters at 30fps 1080x1920 with a gentle grade + vignette
