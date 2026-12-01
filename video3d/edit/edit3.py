@@ -58,14 +58,15 @@ def render_img(v,L,out):
     p.stdin.close();p.wait()
 E=lambda x:'<em>'+x+'</em>'
 def I(f,cr,m='fill',a=(0.5,0.5,1.0),b=(0.5,0.5,1.08),tag=None,w=1,**k):return dict(k='img',f=f,cr=cr,m=m,a=a,b=b,tag=tag,w=w,**k)
+def C(f,o=0,w=1,tag=None):return dict(k='clip',f=f,o=o,cr='AI illustration',w=w,tag=tag)
 def V(s,o=0,w=1,tag=None):return dict(k='vid',s=s,o=o,cr=D3,w=w,tag=tag)
-P5='px_5721672.jpg';P5L='px_5721671.jpg';PHW='px_7345454.jpg';PBP='px_7345452.jpg';PBP2='px_7345455.jpg';PMAN='px_6249103.jpg';PMAN2='px_6249094.jpg';PDOC='px_7659573.jpg'
+P5='px_5721672.jpg';P5L='px_5721671.jpg';PHW='px_7345454.jpg';PBP='px_7345452.jpg';PBP2='px_7345455.jpg';PMAN='px_6249103.jpg';PMAN2='px_6249094.jpg';PDOC='px_5215016.jpg'
 NVD='c/F_b0052.png';BST='c/F_b0836.png';CLOG='c/sa_artery_0.jpg';FLOW='c/sa_athero_1.jpg';ATH='c/sa_rbc_0.jpg';STR='c/sa_stroke_0.jpg';LVH='c/lvh_0.jpg';SPEC='c/carotid_2.jpg';KID='c/sa_kidney_2.jpg';CLOT='c/sa_vessel_2.jpg'
 REEL=[
 ('v1',[V('heart_beat')],["Every "+E("heartbeat"),"pushes blood out","into your "+E("arteries")]),
-('v2',[I(FLOW,SA,a=(0.30,0.5,1.0),b=(0.62,0.5,1.06))],["That push against","the artery walls","is your "+E("blood pressure")]),
+('v2',[C('bloodstream.mp4')],["That push against","the artery walls","is your "+E("blood pressure")]),
 ('v3',[V('xsec_healthy')],["Healthy arteries","are "+E("stretchy"),"They give a little","with every beat"]),
-('v4',[I(NVD,BL,m='fit',a=(0.5,0.5,1.0),b=(0.62,0.5,1.12),w=1.1,tag='Healthy vs narrowed artery'),I(CLOG,SA,a=(0.55,0.42,1.0),b=(0.55,0.42,1.12),tag='Fatty build-up inside an artery')],["But when pressure","stays "+E("too high")+" for years","the walls get",E("stiff")+" and "+E("narrow"),"and "+E("fatty material"),"can build up"]),
+('v4',[I(NVD,BL,m='fit',a=(0.5,0.5,1.0),b=(0.5,0.5,1.04),w=1.1,tag='Healthy vs narrowed artery'),I(CLOG,SA,a=(0.55,0.42,1.0),b=(0.55,0.42,1.12),tag='Fatty build-up inside an artery')],["But when pressure","stays "+E("too high")+" for years","the walls get",E("stiff")+" and "+E("narrow"),"and "+E("fatty material"),"can build up"]),
 ('n3',[I(BST,BL,m='fit',fw=820,y=720,tag='A clot blocking a brain artery'),I(STR,SA,a=(0.73,0.5,1.0),b=(0.70,0.48,1.08),tag='A burst brain artery')],["If an artery","to the "+E("brain"),"gets "+E("blocked")+" or "+E("bursts"),"it can cause a",E("stroke")]),
 ('v5',[I(LVH,LY,m='fit',a=(0.5,0.5,1.0),b=(0.5,0.5,1.07),tag='A thickened heart wall'),V('heart_big')],["Your heart has to",E("work harder"),"and your risk of",E("heart attack")+" or "+E("stroke"),"goes up"]),
 ('v6',[I(PMAN,PX,a=(0.5,0.35,1.0),b=(0.5,0.33,1.08))],["Most people","feel "+E("nothing"),"It usually has",E("no symptoms")]),
@@ -76,16 +77,16 @@ REEL=[
 WEB=[
 ('v1',[V('heart_beat')],["Every "+E("heartbeat"),"pushes blood out","into your "+E("arteries")]),
 ('v8',[V('heart_beat',2)],["Each heartbeat has",E("two moments"),"As your heart "+E("squeezes"),"pressure "+E("peaks"),"The top number:",E("systolic")]),
-('v9',[I(FLOW,SA,a=(0.25,0.5,1.0),b=(0.60,0.5,1.05))],["As your heart "+E("relaxes"),"pressure falls","to its "+E("lowest"),"The bottom number:",E("diastolic")]),
+('v9',[C('bloodstream.mp4',w=1.3),I(FLOW,SA,a=(0.25,0.5,1.0),b=(0.60,0.5,1.05))],["As your heart "+E("relaxes"),"pressure falls","to its "+E("lowest"),"The bottom number:",E("diastolic")]),
 ('v10',[I(P5,PX,a=(0.5,0.45,1.0),b=(0.5,0.45,1.06)),I(PBP2,PX,a=(0.5,0.5,1.0),b=(0.5,0.48,1.06))],[E("140/90")+" or higher","at a check","counts as "+E("high"),"At home:",E("135/85")+" or higher"]),
 ('v11',[V('xsec_healthy')],["Healthy arteries",E("stretch")+" with each beat","then "+E("spring back")]),
-('v12',[I(NVD,BL,m='fit',a=(0.5,0.5,1.0),b=(0.62,0.5,1.12),w=1.2,tag='Healthy vs narrowed artery'),I(CLOG,SA,a=(0.55,0.42,1.0),b=(0.55,0.42,1.12),tag='Fatty build-up inside an artery'),I(SPEC,UT,a=(0.5,0.45,1.0),b=(0.5,0.45,1.08),tag='Real build-up, removed in surgery')],["Years of high pressure",E("damage")+" artery walls","They lose","their "+E("stretchiness"),E("stiffer")+" and "+E("narrower"),"easier for "+E("fatty material"),"to build up"]),
+('v12',[I(NVD,BL,m='fit',a=(0.5,0.5,1.0),b=(0.5,0.5,1.04),w=1.2,tag='Healthy vs narrowed artery'),I(CLOG,SA,a=(0.55,0.42,1.0),b=(0.55,0.42,1.12),tag='Fatty build-up inside an artery'),I(SPEC,UT,a=(0.5,0.45,1.0),b=(0.5,0.45,1.08),tag='Real build-up, removed in surgery')],["Years of high pressure",E("damage")+" artery walls","They lose","their "+E("stretchiness"),E("stiffer")+" and "+E("narrower"),"easier for "+E("fatty material"),"to build up"]),
 ('v13',[I(BST,BL,m='fit',fw=820,y=720,tag='A clot blocking a brain artery'),I(STR,SA,a=(0.73,0.5,1.0),b=(0.70,0.48,1.08),tag='A burst brain artery'),I(KID,SA,a=(0.5,0.5,1.0),b=(0.5,0.5,1.08),tag='A damaged kidney')],["A narrowed artery","to the "+E("brain"),"blocked, or bursts","can cause a "+E("stroke"),"It can also harm","your "+E("kidneys")+" and "+E("eyes")]),
 ('v14',[I(LVH,LY,m='fit',tag='A thickened heart wall'),V('heart_big')],["Your heart",E("works harder"),"and can become",E("enlarged"),"The good news:","it can be "+E("controlled"),"even "+E("reversed"),"when pressure comes down"]),
 ('v15',[I(PMAN,PX,a=(0.5,0.35,1.0),b=(0.5,0.33,1.08))],["Why don't more people","know they have it?","It usually has",E("no symptoms"),"You can feel","completely "+E("fine")]),
 ('v16',[I(PBP,PX,a=(0.5,0.5,1.0),b=(0.5,0.48,1.06)),I(P5L,PX,a=(0.3,0.5,1.0),b=(0.45,0.5,1.04))],["Clinic readings","can run "+E("high"),"if you're "+E("nervous"),"Your GP may ask you","to check "+E("at home"),"at least "+E("2 readings"),E("morning")+" and "+E("evening"),"over a few days"]),
-('v17',[I(PDOC,PX,a=(0.68,0.5,1.0),b=(0.66,0.48,1.05)),I(PBP2,PX,a=(0.5,0.5,1.0),b=(0.5,0.48,1.06))],["Higher risk:",E("getting older"),E("close relatives")+" with it",E("Black African")+",",E("Black Caribbean"),"or "+E("South Asian")+" background"]),
-('v18',[I(PMAN2,PX,a=(0.62,0.5,1.0),b=(0.6,0.45,1.06))],["Lowering it",E("even a little")+" helps","Cut down on "+E("salt"),E("150 minutes"),"of exercise a week","alcohol under "+E("14 units"),"and "+E("don't smoke")]),
+('v17',[I(PDOC,PX,a=(0.80,0.5,1.0),b=(0.78,0.45,1.06)),I(PBP2,PX,a=(0.5,0.5,1.0),b=(0.5,0.48,1.06))],["Higher risk:",E("getting older"),E("close relatives")+" with it",E("Black African")+",",E("Black Caribbean"),"or "+E("South Asian")+" background"]),
+('v18',[I(PMAN2,PX,a=(0.36,0.5,1.0),b=(0.38,0.42,1.08))],["Lowering it",E("even a little")+" helps","Cut down on "+E("salt"),E("150 minutes"),"of exercise a week","alcohol under "+E("14 units"),"and "+E("don't smoke")]),
 ('l15',[I(P5,PX,a=(0.5,0.4,1.06),b=(0.5,0.45,1.0))],[E("40 or over")+"?","Not checked","for "+E("5 years")+"?","Get checked at a",E("pharmacy")+" or "+E("GP surgery")]),
 ('n2',[I(PHW,PX,a=(0.5,0.35,1.0),b=(0.5,0.33,1.06))],["General information","not medical advice","Worried? Speak to","your "+E("GP")+", a "+E("pharmacist"),"or "+E("NHS 111")]),
 ('l17',[V('heart_beat',3)],["Follow the",E("Igbo Healthcare"),E("Professionals Network"),E("IHPN-UK"),"for more health guides"],'end&s=web&c=1'),
@@ -110,11 +111,16 @@ json.dump(list(jobs.items()),open(f'{W}/ovjobs.json','w'))
 run(f"cd {HERE} && node shot.cjs {W}/ovjobs.json {W}/ov")
 segs=[]
 for i,p in enumerate(plan):
+    if os.environ.get('JOINONLY') and os.path.exists(f'{W}/seg/{MODE}_{i:02d}.mp4'):
+        segs.append((f'{W}/seg/{MODE}_{i:02d}.mp4',p['L']));continue
     vis=p['vis'];tw=sum(v['w'] for v in vis);parts=[]
     for j,v in enumerate(vis):
         Lj=p['L']*v['w']/tw+(XF if j<len(vis)-1 else 0)
         raw=f'{W}/seg/{MODE}_{i:02d}_{j}_raw.mp4';o=f'{W}/seg/{MODE}_{i:02d}_{j}.mp4'
         if v['k']=='img':render_img(v,Lj,raw)
+        elif v['k']=='clip':
+            m=os.path.join(MED,v['f']);sd=dur(m);sp=max(1.0,Lj/(sd-v['o']-0.05))
+            run(f"ffmpeg -v error -y -i {m} -vf \"trim=start={v['o']},setpts=PTS-STARTPTS,setpts={sp:.4f}*PTS,fps={FPS},scale={FW}:{FH},trim=duration={Lj:.3f},setpts=PTS-STARTPTS\" -an -r {FPS} -c:v libx264 -crf 16 {raw}")
         else:
             m=shot(v['s']);sd=dur(m);sp=max(1.0,Lj/(sd-v['o']-0.1))
             run(f"ffmpeg -v error -y -i {m} -vf \"trim=start={v['o']},setpts=PTS-STARTPTS,setpts={sp:.4f}*PTS,trim=duration={Lj:.3f},setpts=PTS-STARTPTS\" -r {FPS} -c:v libx264 -crf 16 {raw}")
