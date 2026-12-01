@@ -1,4 +1,4 @@
-tts/c/bf_emma/l1.wav | Inside your arteries, right now, blood is rushing past.
+tts/c/bf_emma/l1.wav | Inside your arteries right now, blood is rushing past.
 tts/c/bf_emma/l10.wav | The second, diastolic, is the lowest when your heart relaxes between beats.
 tts/c/bf_emma/l11.wav | A reading of 140 over 90 or higher, checked by a healthcare professional, counts as high. At home it's 105 over 85 or higher.
 tts/c/bf_emma/l12.wav | Your risk goes up as you get older, if close relatives have high blood pressure and if you have a black African, black Caribbean or South Asian background.
@@ -7,15 +7,33 @@ tts/c/bf_emma/l14.wav | The good news is that small changes help. Cut down on sa
 tts/c/bf_emma/l15.wav | If you're faulty or over and haven't had a check for more than five years, get one at a pharmacy or your GP surgery.
 tts/c/bf_emma/l16.wav | This video is general information, not medical advice. If you're worried, speak to your GP or pharmacist.
 tts/c/bf_emma/l17.wav | Follow the ICBO Healthcare Professionals Network, IHPN UK, for more short health guides.
-tts/c/bf_emma/l2.wav | Every heartbeat pushes it against the R3 walls that push is your blood pressure
+tts/c/bf_emma/l2.wav | Every heartbeat pushes it against the R3 walls. That push is your blood pressure.
 tts/c/bf_emma/l3.wav | When the push stays too high, it puts extra strain on your blood vessels, your heart and organs like your brain, kidneys and eyes.
 tts/c/bf_emma/l4.wav | and high blood pressure usually has no symptoms. You can feel completely fine.
 tts/c/bf_emma/l5.wav | The only way to know is to get it checked, at a pharmacy or your GP surgery.
 tts/c/bf_emma/l6.wav | If you have a black African or black Caribbean background, your risk is higher. So, know your numbers.
-tts/c/bf_emma/l7.wav | Follow the Igbo Healthcare Professionals Network, IHPN UK, and watch the full video at ihpnuk.github.io.
+tts/c/bf_emma/l7.wav | Follow the Igbo Healthcare Professionals Network, IHPN UK and watch the full video at ihpnuk.github.io
 tts/c/bf_emma/l8.wav | A blood pressure reading has two numbers.
 tts/c/bf_emma/l9.wav | The first, systolic, is the highest pressure when your heart pumps blood around your body.
-tts/c/bf_emma_r2/l1.wav | Every heartbeat pushes it against the walls of your arteries. That push is your blood pressure.
+tts/c/bf_emma_r2/l1.wav | Every heartbeat pushes it against the walls of your arteries, that push is your blood pressure.
 tts/c/bf_emma_r2/l2.wav | A reading of 140 over 90 or higher, checked by a healthcare professional, counts as high. At home, it's 135 over 85 or higher.
 tts/c/bf_emma_r2/l3.wav | If you're 40 or over and haven't had a check for more than 5 years, get one at a pharmacy or your GP surgery.
 tts/c/bf_emma_r2/l4.wav | Follow the Igbo Healthcare Professionals Network, IHPN UK, for more short health guides.
+tts/c/bf_emma_v2/l1.wav | Every heartbeat pushes blood out into your arteries.
+tts/c/bf_emma_v2/l10.wav | A reading of 140 over 90, or higher, checked by a healthcare professional, counts as high. At home, it's 135 over 85.
+tts/c/bf_emma_v2/l11.wav | Healthy arteries stretch with each beat, then spring back.
+tts/c/bf_emma_v2/l12.wav | Years of high-pressure damage the artery walls, they lose their stretchiness and become stiffer and narrower. That makes it easier for fatty material to build up.
+tts/c/bf_emma_v2/l13.wav | If a narrowed artery to the brain gets blocked, or bursts, it can cause a stroke. Damaged blood vessels can also harm your kidneys and your eyes.
+tts/c/bf_emma_v2/l14.wav | Your heart has to work harder too and it can become enlarged. The good news is that this can be controlled and even reversed when blood pressure comes down.
+tts/c/bf_emma_v2/l15.wav | So, why don't more people know they have it? Because it usually has no symptoms, you can feel completely fine.
+tts/c/bf_emma_v2/l16.wav | Readings at a clinic can be higher than expected if you feel nervous. So your GP may ask you to check at home. At least two readings, morning and evening over a few days.
+tts/c/bf_emma_v2/l17.wav | Your risk is higher as you get older if close relatives have high blood pressure and if you have a black African, black Caribbean or South Asian background.
+tts/c/bf_emma_v2/l18.wav | Lowering it, even a small amount, helps. Cut down on salt, aim for 150 minutes of exercise a week, keep alcohol under 14 units and don't smoke.
+tts/c/bf_emma_v2/l2.wav | That push against the artery walls is your blood pressure.
+tts/c/bf_emma_v2/l3.wav | Healthy arteries are stretchy. They give a little with every beat.
+tts/c/bf_emma_v2/l4.wav | But when pressure stays too high for years, the walls get stiff and narrow, and fatty material can build up.
+tts/c/bf_emma_v2/l5.wav | Your heart has to work harder and your risk of a heart attack or stroke goes up.
+tts/c/bf_emma_v2/l6.wav | and most people feel nothing. High blood pressure usually has no symptoms.
+tts/c/bf_emma_v2/l7.wav | If you have a black African or black Caribbean background, your risk is higher. So get checked at a pharmacy or your GP surgery.
+tts/c/bf_emma_v2/l8.wav | Each heartbeat has two moments, as your heart squeezes the pressure in your artery's peaks. That's the top number systolic.
+tts/c/bf_emma_v2/l9.wav | As your heart relaxes between beats, the pressure falls to its lowest. That's the bottom number, diastolic.
