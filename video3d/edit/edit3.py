@@ -26,7 +26,10 @@ def ease(p):return p*p*(3-2*p)
 _cache={}
 def load(f,maxside=3400):
     if f in _cache:return _cache[f]
-    im=Image.open(os.path.join(MED,f)).convert('RGB')
+    im=Image.open(os.path.join(MED,f))
+    if im.mode in ('RGBA','LA','P'):
+        im=im.convert('RGBA');bgw=Image.new('RGBA',im.size,(255,255,255,255));bgw.alpha_composite(im);im=bgw
+    im=im.convert('RGB')
     if max(im.size)>maxside:
         k=maxside/max(im.size);im=im.resize((int(im.width*k),int(im.height*k)),Image.LANCZOS)
     _cache[f]=im;return im
@@ -38,7 +41,7 @@ def render_img(v,L,out):
         s0=max(FW/w,FH/h);cw,ch=FW/s0,FH/s0
         bg=im.transform((FW,FH),Image.EXTENT,((w-cw)/2,(h-ch)/2,(w+cw)/2,(h+ch)/2),resample=Image.BICUBIC)
         bg=ImageEnhance.Brightness(bg.filter(ImageFilter.GaussianBlur(38))).enhance(0.42)
-        fg=im.convert('RGBA');fw=v.get('fw',1000);cy=v.get('y',640)
+        fg=im.convert('RGBA');fw=v.get('fw',1000);cy=v.get('y',690)
     else:
         s0=max(FW/w,FH/h)
     for i in range(n):
@@ -57,13 +60,13 @@ E=lambda x:'<em>'+x+'</em>'
 def I(f,cr,m='fill',a=(0.5,0.5,1.0),b=(0.5,0.5,1.08),tag=None,w=1,**k):return dict(k='img',f=f,cr=cr,m=m,a=a,b=b,tag=tag,w=w,**k)
 def V(s,o=0,w=1,tag=None):return dict(k='vid',s=s,o=o,cr=D3,w=w,tag=tag)
 P5='px_5721672.jpg';P5L='px_5721671.jpg';PHW='px_7345454.jpg';PBP='px_7345452.jpg';PBP2='px_7345455.jpg';PMAN='px_6249103.jpg';PMAN2='px_6249094.jpg';PDOC='px_7659573.jpg'
-NVD='c/blausen_0053.png';CLOG='c/sa_artery_0.jpg';FLOW='c/sa_athero_1.jpg';ATH='c/sa_rbc_0.jpg';STR='c/sa_stroke_0.jpg';LVH='c/lvh_0.jpg';SPEC='c/carotid_2.jpg'
+NVD='c/F_b0052.png';BST='c/F_b0836.png';CLOG='c/sa_artery_0.jpg';FLOW='c/sa_athero_1.jpg';ATH='c/sa_rbc_0.jpg';STR='c/sa_stroke_0.jpg';LVH='c/lvh_0.jpg';SPEC='c/carotid_2.jpg';KID='c/sa_kidney_2.jpg';CLOT='c/sa_vessel_2.jpg'
 REEL=[
 ('v1',[V('heart_beat')],["Every "+E("heartbeat"),"pushes blood out","into your "+E("arteries")]),
 ('v2',[I(FLOW,SA,a=(0.30,0.5,1.0),b=(0.62,0.5,1.06))],["That push against","the artery walls","is your "+E("blood pressure")]),
 ('v3',[V('xsec_healthy')],["Healthy arteries","are "+E("stretchy"),"They give a little","with every beat"]),
-('v4',[I(NVD,BL,m='fit',a=(0.5,0.5,1.0),b=(0.5,0.5,1.06),w=1.1),I(CLOG,SA,a=(0.55,0.42,1.0),b=(0.55,0.42,1.12),tag='Fatty build-up inside an artery')],["But when pressure","stays "+E("too high")+" for years","the walls get",E("stiff")+" and "+E("narrow"),"and "+E("fatty material"),"can build up"]),
-('n3',[I(STR,SA,a=(0.27,0.5,1.0),b=(0.30,0.48,1.08),tag='Blocked artery'),I(STR,SA,a=(0.73,0.5,1.0),b=(0.70,0.48,1.08),tag='Burst artery')],["If an artery","to the "+E("brain"),"gets "+E("blocked")+" or "+E("bursts"),"it can cause a",E("stroke")]),
+('v4',[I(NVD,BL,m='fit',a=(0.5,0.5,1.0),b=(0.62,0.5,1.12),w=1.1,tag='Healthy vs narrowed artery'),I(CLOG,SA,a=(0.55,0.42,1.0),b=(0.55,0.42,1.12),tag='Fatty build-up inside an artery')],["But when pressure","stays "+E("too high")+" for years","the walls get",E("stiff")+" and "+E("narrow"),"and "+E("fatty material"),"can build up"]),
+('n3',[I(BST,BL,m='fit',fw=820,y=720,tag='A clot blocking a brain artery'),I(STR,SA,a=(0.73,0.5,1.0),b=(0.70,0.48,1.08),tag='A burst brain artery')],["If an artery","to the "+E("brain"),"gets "+E("blocked")+" or "+E("bursts"),"it can cause a",E("stroke")]),
 ('v5',[I(LVH,LY,m='fit',a=(0.5,0.5,1.0),b=(0.5,0.5,1.07),tag='A thickened heart wall'),V('heart_big')],["Your heart has to",E("work harder"),"and your risk of",E("heart attack")+" or "+E("stroke"),"goes up"]),
 ('v6',[I(PMAN,PX,a=(0.5,0.35,1.0),b=(0.5,0.33,1.08))],["Most people","feel "+E("nothing"),"It usually has",E("no symptoms")]),
 ('v7',[I(P5,PX,a=(0.5,0.45,1.0),b=(0.5,0.45,1.07)),I(PBP,PX,a=(0.5,0.5,1.0),b=(0.5,0.48,1.07))],[E("Black African")+" or",E("Black Caribbean")+" background?","Your risk is "+E("higher"),"Get checked at a",E("pharmacy")+" or "+E("GP surgery")]),
@@ -76,8 +79,8 @@ WEB=[
 ('v9',[I(FLOW,SA,a=(0.25,0.5,1.0),b=(0.60,0.5,1.05))],["As your heart "+E("relaxes"),"pressure falls","to its "+E("lowest"),"The bottom number:",E("diastolic")]),
 ('v10',[I(P5,PX,a=(0.5,0.45,1.0),b=(0.5,0.45,1.06)),I(PBP2,PX,a=(0.5,0.5,1.0),b=(0.5,0.48,1.06))],[E("140/90")+" or higher","at a check","counts as "+E("high"),"At home:",E("135/85")+" or higher"]),
 ('v11',[V('xsec_healthy')],["Healthy arteries",E("stretch")+" with each beat","then "+E("spring back")]),
-('v12',[I(NVD,BL,m='fit',w=1.2),I(CLOG,SA,a=(0.55,0.42,1.0),b=(0.55,0.42,1.12),tag='Fatty build-up inside an artery'),I(SPEC,UT,a=(0.5,0.45,1.0),b=(0.5,0.45,1.08),tag='Real build-up, removed in surgery')],["Years of high pressure",E("damage")+" artery walls","They lose","their "+E("stretchiness"),E("stiffer")+" and "+E("narrower"),"easier for "+E("fatty material"),"to build up"]),
-('v13',[I(STR,SA,a=(0.27,0.5,1.0),b=(0.30,0.48,1.08),tag='Blocked artery'),I(STR,SA,a=(0.73,0.5,1.0),b=(0.70,0.48,1.08),tag='Burst artery'),I(ATH,SA,a=(0.35,0.5,1.0),b=(0.6,0.5,1.06))],["A narrowed artery","to the "+E("brain"),"blocked, or bursts","can cause a "+E("stroke"),"It can also harm","your "+E("kidneys")+" and "+E("eyes")]),
+('v12',[I(NVD,BL,m='fit',a=(0.5,0.5,1.0),b=(0.62,0.5,1.12),w=1.2,tag='Healthy vs narrowed artery'),I(CLOG,SA,a=(0.55,0.42,1.0),b=(0.55,0.42,1.12),tag='Fatty build-up inside an artery'),I(SPEC,UT,a=(0.5,0.45,1.0),b=(0.5,0.45,1.08),tag='Real build-up, removed in surgery')],["Years of high pressure",E("damage")+" artery walls","They lose","their "+E("stretchiness"),E("stiffer")+" and "+E("narrower"),"easier for "+E("fatty material"),"to build up"]),
+('v13',[I(BST,BL,m='fit',fw=820,y=720,tag='A clot blocking a brain artery'),I(STR,SA,a=(0.73,0.5,1.0),b=(0.70,0.48,1.08),tag='A burst brain artery'),I(KID,SA,a=(0.5,0.5,1.0),b=(0.5,0.5,1.08),tag='A damaged kidney')],["A narrowed artery","to the "+E("brain"),"blocked, or bursts","can cause a "+E("stroke"),"It can also harm","your "+E("kidneys")+" and "+E("eyes")]),
 ('v14',[I(LVH,LY,m='fit',tag='A thickened heart wall'),V('heart_big')],["Your heart",E("works harder"),"and can become",E("enlarged"),"The good news:","it can be "+E("controlled"),"even "+E("reversed"),"when pressure comes down"]),
 ('v15',[I(PMAN,PX,a=(0.5,0.35,1.0),b=(0.5,0.33,1.08))],["Why don't more people","know they have it?","It usually has",E("no symptoms"),"You can feel","completely "+E("fine")]),
 ('v16',[I(PBP,PX,a=(0.5,0.5,1.0),b=(0.5,0.48,1.06)),I(P5L,PX,a=(0.3,0.5,1.0),b=(0.45,0.5,1.04))],["Clinic readings","can run "+E("high"),"if you're "+E("nervous"),"Your GP may ask you","to check "+E("at home"),"at least "+E("2 readings"),E("morning")+" and "+E("evening"),"over a few days"]),
