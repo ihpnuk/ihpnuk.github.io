@@ -15,7 +15,7 @@ for tag,cfg in Q['search'].items():
     for k,pg in enumerate(sorted((r.get('query') or {}).get('pages',{}).values(),key=lambda x:x.get('index',0))):
         ii=pg['imageinfo'][0];m=ii.get('extmetadata',{})
         lic=m.get('LicenseShortName',{}).get('value','');art=re.sub('<[^>]+>','',m.get('Artist',{}).get('value',''))[:120]
-        ok=any(x in lic for x in ['CC0','Public domain','Public Domain','PD','CC BY 2','CC BY 3','CC BY 4','CC BY-SA'])
+        ok=('png' in ii['mime'] or 'jpeg' in ii['mime']) and any(x in lic for x in ['CC0','Public domain','Public Domain','PD','CC BY 2','CC BY 3','CC BY 4','CC BY-SA'])
         rec=dict(tag=tag,i=k,title=pg['title'],lic=lic,artist=art,w=ii.get('width'),h=ii.get('height'),mime=ii['mime'],url=ii['url'],page=ii.get('descriptionurl'),dur=ii.get('duration'))
         man.append(rec)
         if not ok:continue

@@ -1,14 +1,10 @@
 {"search":{
- "artery_plaque":{"q":"Blausen artery atherosclerosis plaque","n":10},
- "athero":{"q":"atherosclerosis artery narrowing illustration","n":10},
- "carotid":{"q":"carotid artery stenosis","n":10},
- "stroke":{"q":"ischemic stroke illustration brain artery blocked","n":10},
- "stroke2":{"q":"Blausen stroke","n":8},
- "hemorr":{"q":"hemorrhagic stroke illustration","n":6},
- "rbc_video":{"q":"red blood cells capillary flow filetype:video","n":10,"maxbytes":60000000},
- "angio_video":{"q":"angiography filetype:video","n":8,"maxbytes":60000000},
- "heart_video":{"q":"echocardiogram heart filetype:video","n":8,"maxbytes":60000000},
- "bp_measure":{"q":"blood pressure measurement sphygmomanometer","n":10},
- "lvh":{"q":"left ventricular hypertrophy heart illustration","n":6},
- "athero_video":{"q":"atherosclerosis animation filetype:video","n":8,"maxbytes":60000000}
-}}
+ "sa_athero":{"q":"scientificanimations atherosclerosis","n":12,"w":1400},
+ "sa_artery":{"q":"scientificanimations artery plaque","n":12,"w":1400},
+ "sa_hyper":{"q":"scientificanimations hypertension blood pressure","n":10,"w":1400},
+ "sa_stroke":{"q":"scientificanimations stroke brain","n":10,"w":1400},
+ "sa_rbc":{"q":"scientificanimations red blood cells","n":10,"w":1400},
+ "sa_heart":{"q":"scientificanimations heart","n":10,"w":1400},
+ "blausen_art":{"q":"Blausen artery","n":12,"w":1400},
+ "blausen_str":{"q":"Blausen stroke OR Blausen carotid","n":8,"w":1400}
+},"files":{}}
