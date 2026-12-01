@@ -7,7 +7,7 @@ def get(u):
     time.sleep(1.5)
     for i in range(5):
         try:return urllib.request.urlopen(urllib.request.Request(u,headers=H),timeout=60).read()
-        except Exception as e:print('retry',u[:90],e);time.sleep(8*(i+1))
+        except Exception as e:print('retry',u[:120],repr(e)[:200]);time.sleep(8*(i+1))
 def api(**p):
     p.update(format='json');return json.loads(get(API+'?'+urllib.parse.urlencode(p)))
 out=os.path.join(D,'c');os.makedirs(out,exist_ok=True);man=[]
@@ -33,8 +33,7 @@ for tag,t in Q.get('files',{}).items():
     if 'imageinfo' not in pg:print('missing',t);continue
     ii=pg['imageinfo'][0];m=ii.get('extmetadata',{})
     rec=dict(tag=tag,title=t,lic=m.get('LicenseShortName',{}).get('value',''),artist=re.sub('<[^>]+>','',m.get('Artist',{}).get('value',''))[:120],w=ii.get('width'),h=ii.get('height'),mime=ii['mime'],url=ii['url'],page=ii.get('descriptionurl'))
-    b=get(ii['url'] if ii['mime'].startswith('video') else (ii.get('thumburl') or ii['url']))
-    ext=(ii.get('thumburl') or ii['url']).rsplit('.',1)[-1] if not ii['mime'].startswith('video') else ii['url'].rsplit('.',1)[-1]
+    b=get(ii['url']);ext=ii['url'].rsplit('.',1)[-1]
     if b:open(f'{out}/F_{tag}.{ext}','wb').write(b);rec['file']=f'F_{tag}.{ext}'
     man.append(rec)
 json.dump(man,open(f'{D}/manifest.json','w'),indent=1)
