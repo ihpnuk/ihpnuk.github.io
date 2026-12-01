@@ -1,10 +1,15 @@
 {"search":{
- "sa_athero":{"q":"scientificanimations atherosclerosis","n":12,"w":1400},
- "sa_artery":{"q":"scientificanimations artery plaque","n":12,"w":1400},
- "sa_hyper":{"q":"scientificanimations hypertension blood pressure","n":10,"w":1400},
- "sa_stroke":{"q":"scientificanimations stroke brain","n":10,"w":1400},
- "sa_rbc":{"q":"scientificanimations red blood cells","n":10,"w":1400},
- "sa_heart":{"q":"scientificanimations heart","n":10,"w":1400},
- "blausen_art":{"q":"Blausen artery","n":12,"w":1400},
- "blausen_str":{"q":"Blausen stroke OR Blausen carotid","n":8,"w":1400}
-},"files":{}}
+ "sa_vessel":{"q":"scientificanimations blood vessel","n":10,"w":1400},
+ "sa_clot":{"q":"scientificanimations blood clot thrombus","n":10,"w":1400},
+ "sa_hypertrophy":{"q":"scientificanimations hypertrophy","n":6,"w":1400},
+ "sa_kidney":{"q":"scientificanimations kidney","n":6,"w":1400},
+ "sa_eye":{"q":"scientificanimations retina eye","n":6,"w":1400}
+},"files":{
+ "b0053":"File:Blausen 0053 Artery NormalvsDiseasedVessel.png",
+ "b0052":"File:Blausen 0052 Artery NormalvPartially-BlockedVessel.png",
+ "b0257":"File:Blausen 0257 CoronaryArtery Plaque.png",
+ "b0836":"File:Blausen 0836 Stroke.png",
+ "sa_rhf":"File:Right side heart failure.jpg",
+ "sa_mi":"File:Myocardial infarction.jpg",
+ "sa_heart":"File:Human Heart.jpg"
+}}

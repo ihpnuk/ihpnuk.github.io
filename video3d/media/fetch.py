@@ -4,9 +4,10 @@ H={'User-Agent':'IHPNUK-media-fetch/1.0 (educational video; github.com/ihpnuk)'}
 D=os.path.dirname(os.path.abspath(__file__));Q=json.load(open(f'{D}/q.json'))
 API='https://commons.wikimedia.org/w/api.php'
 def get(u):
-    for i in range(4):
+    time.sleep(1.5)
+    for i in range(5):
         try:return urllib.request.urlopen(urllib.request.Request(u,headers=H),timeout=60).read()
-        except Exception as e:print('retry',u[:90],e);time.sleep(3*(i+1))
+        except Exception as e:print('retry',u[:90],e);time.sleep(8*(i+1))
 def api(**p):
     p.update(format='json');return json.loads(get(API+'?'+urllib.parse.urlencode(p)))
 out=os.path.join(D,'c');os.makedirs(out,exist_ok=True);man=[]
