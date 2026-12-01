@@ -25,10 +25,10 @@ jobs:
           m=ChatterboxTTS.from_pretrained(device="cpu")
           lines=[l.strip() for l in open('tts/chatter.txt') if l.strip()]
           for v in ['bf_emma']:
-            os.makedirs(f'tts/c/{v}_v2',exist_ok=True)
+            os.makedirs(f'tts/c/{v}_v3',exist_ok=True)
             for i,l in enumerate(lines,1):
               w=m.generate(l,audio_prompt_path=f'ref_{v}.wav',exaggeration=0.45,cfg_weight=0.4)
-              ta.save(f'tts/c/{v}_v2/l{i}.wav',w,m.sr); print(v,i,flush=True)
+              ta.save(f'tts/c/{v}_v3/l{i}.wav',w,m.sr); print(v,i,flush=True)
           PY
           python c.py
           ls -laR tts/c
