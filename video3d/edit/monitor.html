@@ -35,6 +35,7 @@ const q=new URLSearchParams(location.search);
 const S=+q.get('s')||142,D=+q.get('d')||91,P=+q.get('p')||72,DUR=+q.get('dur')||6,V=q.get('v')||'';
 function ease(x){return x<0?0:x>1?1:x*x*(3-2*x)}
 window.draw=function(t){ // t seconds
+  if(q.get('st')){const on=t>=0.25;document.getElementById('b').style.height='0%';document.getElementById('s').textContent=on?S:'';document.getElementById('d').textContent=on?D:'';document.getElementById('p').textContent=on?P:'';document.getElementById('h').style.opacity=on?(Math.sin(t*2*Math.PI*P/60)>0?1:.35):0;const v=document.getElementById('v');if(V){document.getElementById('vt').textContent=V;document.getElementById('vt').className=q.get('ok')?'ok':'';v.style.opacity=ease((t-0.5)/0.4);}return;}
   const inf=Math.min(1,t/(DUR*0.33)), def=ease((t-DUR*0.33)/(DUR*0.37));
   let pr=t<DUR*0.33?inf*(S+30):(S+30)*(1-def);
   document.getElementById('b').style.height=(pr/200*100)+'%';
