@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Montserrat,sans-serif}
+body{background:radial-gradient(ellipse at 50% 32%,#ffffff 0%,#f3efe6 55%,#e6dfd0 100%)}
+.ph{position:absolute;left:50%;top:190px;width:560px;height:950px;margin-left:-280px;border-radius:80px;background:#1b1d1f;box-shadow:0 40px 90px rgba(60,40,10,.3);padding:22px;box-sizing:border-box}
+.sc{width:100%;height:100%;border-radius:60px;background:#fbfaf7;position:relative;overflow:hidden}
+.num{position:absolute;top:90px;left:0;right:0;text-align:center;font:700 96px Montserrat;color:#13201a;letter-spacing:8px;height:110px}
+.sub{position:absolute;top:210px;left:0;right:0;text-align:center;font:600 30px Montserrat;color:#5b6a62;opacity:0}
+.pad{position:absolute;top:270px;left:50px;right:50px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px 30px}
+.k{height:92px;border-radius:50%;width:92px;margin:auto;background:#ecebe6;display:flex;align-items:center;justify-content:center;font:600 46px Montserrat;color:#13201a;transition:none}
+.k.on{background:#d9a226;color:#fff}
+.call{position:absolute;bottom:36px;left:50%;width:130px;height:130px;margin-left:-65px;border-radius:50%;background:#1f9d55;display:flex;align-items:center;justify-content:center}
+.call svg{width:62px;height:62px;fill:#fff}
+.ring{position:absolute;bottom:36px;left:50%;width:130px;height:130px;margin-left:-65px;border-radius:50%;border:6px solid #1f9d55;opacity:0}
+</style></head><body>
+<div class="ph"><div class="sc">
+<div class="num" id="n"></div><div class="sub" id="s"></div>
+<div class="pad" id="pad"></div>
+<div class="ring" id="r1"></div><div class="ring" id="r2"></div>
+<div class="call"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></div>
+</div></div>
+<script>
+const q=new URLSearchParams(location.search);const NUM=q.get('n')||'111',SUB=q.get('sub')||'',DUR=+q.get('dur')||6;
+const keys=['1','2','3','4','5','6','7','8','9','*','0','#'];const pad=document.getElementById('pad');
+keys.forEach(k=>{const d=document.createElement('div');d.className='k';d.textContent=k;d.dataset.k=k;pad.appendChild(d)});
+window.draw=function(t){
+  const step=0.55,start=0.6;const typed=Math.max(0,Math.min(NUM.length,Math.floor((t-start)/step)+1));
+  document.getElementById('n').textContent=t<start?'':NUM.slice(0,typed);
+  const cur=t>=start&&(t-start)%step<0.3&&typed<=NUM.length&&(t-start)<NUM.length*step?NUM[typed-1]:null;
+  pad.querySelectorAll('.k').forEach(e=>e.classList.toggle('on',e.dataset.k===cur));
+  const after=t-(start+NUM.length*step+0.3);
+  const s=document.getElementById('s');s.textContent=SUB;s.style.opacity=after>0?Math.min(1,after*2):0;
+  [['r1',0],['r2',0.6]].forEach(([id,o])=>{const e=document.getElementById(id);if(after>0){const ph=((after+o)%1.2)/1.2;e.style.opacity=(1-ph)*.8;e.style.transform=`scale(${1+ph*0.9})`}else e.style.opacity=0});
+};
+draw(0);
+</script></body></html>
