@@ -94,7 +94,7 @@ WEB=[
 ('l15',[G('monitor.html','s=138&d=86&p=72')],[E("40 or over")+"?","Not checked","for "+E("5 years")+"?","Get checked at a",E("pharmacy")+" or "+E("GP surgery")]),
 ('x4',[C('pharm_talk.mp4',dk='pill')],["Many pharmacies offer",E("free checks"),"if you're "+E("40 or over")]),
 ('v16',[G('monitor.html','s=148&d=93&p=88')],["Clinic readings","can run "+E("high"),"if you're "+E("nervous"),"Your GP may ask you","to check "+E("at home"),"at least "+E("2 readings"),E("morning")+" and "+E("evening"),"over a few days"]),
-('x3',[C('home.mp4',w=1.4,full=True,dk='pill',tag='Checking at home'),G('icons.html','set=home',w=1)],["At home:","take a reading","write it down","wait "+E("1 minute"),"then do it "+E("again"),E("morning")+" and "+E("evening")]),
+('x3',[C('home2.mp4',w=1.4,full=True,dk='pill',tag='Checking at home'),G('icons.html','set=home',w=1)],["At home:","take a reading","write it down","wait "+E("1 minute"),"then do it "+E("again"),E("morning")+" and "+E("evening")]),
 ('v18',[G('icons.html','set=help')],["Lowering it",E("even a little")+" helps","Cut down on "+E("salt"),E("150 minutes"),"of exercise a week","alcohol under "+E("14 units"),"and "+E("don't smoke")]),
 ('x7',[C('healthy_artery.mp4',o=0.5)],["A "+E("balanced diet"),E("regular exercise"),"and a "+E("healthy weight"),"all help","Go easy on "+E("caffeine")]),
 ('x8',[G('icons.html','set=meds')],["A GP usually offers",E("medicine")+" if it's","very high, your risk","is higher, or it stays high","after "+E("lifestyle changes"),"Most are "+E("tablets"),E("once a day")]),
