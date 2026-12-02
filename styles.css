@@ -296,3 +296,19 @@ section{padding:72px 0}
 .news-learn-new .t:hover,.news-learn-new .t:focus-visible{text-decoration:underline}
 .news-learn-new .go{color:var(--green);font-weight:700}
 @media (max-width:520px){.news-learn-new{grid-template-columns:96px 1fr}.news-learn-new img{width:96px;height:64px}}
+
+/* Featured "always running" item in Upcoming events, plus evergreen cards shown when no event is booked */
+.event.feature{grid-template-columns:auto 1fr minmax(0,300px);border-top:4px solid var(--gold)}
+.event.feature .event-img img{min-height:260px;object-position:50% 35%}
+.how-join{margin:12px 0 18px;padding-left:1.1em}
+.how-join li{margin:6px 0}
+.always-on{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.always-on .card{display:block;text-decoration:none;color:inherit;padding:20px 22px;transition:transform .15s}
+.always-on .card:hover{transform:translateY(-2px)}
+.always-on .k{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--gold-deep)}
+.always-on b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:1.15rem;color:var(--green);margin:6px 0 4px}
+.always-on span:not(.k):not(.sr){color:var(--muted);font-size:.95rem}
+.always-on a.card:hover b{color:var(--gold-deep)}
+@media (max-width:820px){.event.feature{grid-template-columns:auto 1fr}.always-on{grid-template-columns:1fr;gap:10px}.always-on .card{padding:14px 18px}.always-on b{font-size:1.05rem;margin:4px 0 2px}}
+@media (max-width:560px){.event.feature{grid-template-columns:1fr}}
+.event.feature .apply-actions{margin-top:0}
