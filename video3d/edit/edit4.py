@@ -64,7 +64,7 @@ def V(s,o=0,w=1,tag=None):return dict(k='vid',s=s,o=o,cr=D3,w=w,tag=tag)
 P5='px_5721672.jpg';P5L='px_5721671.jpg';PHW='px_7345454.jpg';PBP='px_7345452.jpg';PBP2='px_7345455.jpg';PMAN='px_6249103.jpg';PMAN2='px_6249094.jpg';PDOC='px_5215016.jpg'
 NVD='c/F_b0052.png';BST='c/F_b0836.png';CLOG='c/sa_artery_0.jpg';FLOW='c/sa_athero_1.jpg';ATH='c/sa_rbc_0.jpg';STR='c/sa_stroke_0.jpg';LVH='c/lvh_0.jpg';SPEC='c/carotid_2.jpg';KID='c/sa_kidney_2.jpg';CLOT='c/sa_vessel_2.jpg';HART='c/sa_heart_2.jpg'
 REEL=[
-('h1',[C('bloodstream.mp4',o=2.5,tag='High blood pressure')],["High blood pressure","usually has "+E("no symptoms"),"So what is it doing","inside your "+E("body")+"?"]),
+('h1',[C('bloodstream.mp4',o=2.5)],["High blood pressure","usually has "+E("no symptoms"),"So what is it doing","inside your "+E("body")+"?"]),
 ('v1',[V('heart_beat')],["Every "+E("heartbeat"),"pushes blood out","into your "+E("arteries")]),
 ('v2',[C('bloodstream.mp4')],["That push against","the artery walls","is your "+E("blood pressure")]),
 ('v3',[C('healthy_artery.mp4')],["Healthy arteries","are "+E("stretchy"),"They give a little","with every beat"]),
@@ -81,7 +81,7 @@ WEB=[
 ('v8',[V('heart_beat',2)],["Each heartbeat has",E("two moments"),"As your heart "+E("squeezes"),"pressure "+E("peaks"),"The top number:",E("systolic")]),
 ('v9',[C('bloodstream.mp4',o=1.0,w=1.3),G('monitor.html','st=1&s=118&d=78&p=68&ok=1&v=Bottom%20number%3A%20diastolic')],["As your heart "+E("relaxes"),"pressure falls","to its "+E("lowest"),"The bottom number:",E("diastolic")]),
 ('x1',[C('pharmacy.mp4',dk='pill')],["A test takes","a "+E("couple of minutes"),"A "+E("cuff")+" goes around","your "+E("upper arm"),"It may feel "+E("tight"),"for a few seconds"]),
-('x2',[G('monitor.html','s=126&d=79&p=69')],["It may be done",E("twice"),"to make sure","it's "+E("accurate")]),
+('x2',[G('monitor.html','st=1&s=126&d=79&p=69'),G('monitor.html','st=1&s=124&d=78&p=70')],["It may be done",E("twice"),"to make sure","it's "+E("accurate")]),
 ('v10',[G('monitor.html','st=1&s=142&d=91&p=74&v=At%20a%20check%3A%20140%2F90%2B%20is%20high',w=1.5),G('monitor.html','st=1&s=136&d=86&p=72&v=At%20home%3A%20135%2F85%2B%20is%20high')],[E("140/90")+" or higher","at a check","counts as "+E("high"),"At home:",E("135/85")+" or higher"]),
 ('v11',[C('healthy_artery.mp4')],["Healthy arteries",E("stretch")+" with each beat","then "+E("spring back")]),
 ('v12',[C('artery_prog.mp4',w=1.2,tag='Fatty build-up over the years',full=True),I(NVD,BL,m='fit',a=(0.5,0.5,1.0),b=(0.5,0.5,1.04),tag='Healthy vs narrowed artery'),I(SPEC,UT,a=(0.5,0.45,1.0),b=(0.5,0.45,1.08),tag='Real build-up, removed in surgery')],["Years of high pressure",E("damage")+" artery walls","They lose","their "+E("stretchiness"),E("stiffer")+" and "+E("narrower"),"easier for "+E("fatty material"),"to build up"]),
@@ -93,8 +93,8 @@ WEB=[
 ('x5',[G('icons.html','set=risk')],["Other risks:","too much "+E("salt"),"being "+E("overweight"),E("smoking"),"too much "+E("alcohol"),"long-term "+E("stress")]),
 ('l15',[G('monitor.html','st=1&s=138&d=86&p=72')],[E("40 or over")+"?","Not checked","for "+E("5 years")+"?","Get checked at a",E("pharmacy")+" or "+E("GP surgery")]),
 ('x4',[C('pharm_talk.mp4',dk='pill')],["Many pharmacies offer",E("free checks"),"if you're "+E("40 or over")]),
-('v16',[G('monitor.html','s=148&d=93&p=88')],["Clinic readings","can run "+E("high"),"if you're "+E("nervous"),"Your GP may ask you","to check "+E("at home"),"at least "+E("2 readings"),E("morning")+" and "+E("evening"),"over a few days"]),
-('x3',[C('home2_cut.mp4',w=1.4,full=True,dk='pill',tag='Checking at home'),G('icons.html','set=home',w=1)],["At home:","take a reading","write it down","wait "+E("1 minute"),"then do it "+E("again"),E("morning")+" and "+E("evening")]),
+('v16',[G('monitor.html','st=1&s=148&d=93&p=88'),G('monitor.html','st=1&s=132&d=82&p=72',w=1.3)],["Clinic readings","can run "+E("high"),"if you're "+E("nervous"),"Your GP may ask you","to check "+E("at home"),"at least "+E("2 readings"),E("morning")+" and "+E("evening"),"over a few days"]),
+('x3',[C('home2_close.mp4',w=1.0,full=True,dk='pill',tag='Checking at home'),G('icons.html','set=home',w=1)],["At home:","take a reading","write it down","wait "+E("1 minute"),"then do it "+E("again"),E("morning")+" and "+E("evening")]),
 ('v18',[G('icons.html','set=help')],["Lowering it",E("even a little")+" helps","Cut down on "+E("salt"),E("150 minutes"),"of exercise a week","alcohol under "+E("14 units"),"and "+E("don't smoke")]),
 ('x7',[C('healthy_artery.mp4',o=0.5)],["A "+E("balanced diet"),E("regular exercise"),"and a "+E("healthy weight"),"all help","Go easy on "+E("caffeine")]),
 ('x8',[G('icons.html','set=meds')],["A GP usually offers",E("medicine")+" if it's","very high, your risk","is higher, or it stays high","after "+E("lifestyle changes"),"Most are "+E("tablets"),E("once a day")]),
