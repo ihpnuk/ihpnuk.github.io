@@ -58,7 +58,7 @@ def render_img(v,L,out):
     p.stdin.close();p.wait()
 E=lambda x:'<em>'+x+'</em>'
 def I(f,cr,m='fill',a=(0.5,0.5,1.0),b=(0.5,0.5,1.08),tag=None,w=1,**k):return dict(k='img',f=f,cr=cr,m=m,a=a,b=b,tag=tag,w=w,**k)
-def C(f,o=0,w=1,tag=None,full=False):return dict(k='clip',f=f,o=o,cr='AI illustration',w=w,tag=tag,full=full)
+def C(f,o=0,w=1,tag=None,full=False,dk=False):return dict(k='clip',f=f,o=o,cr='AI illustration',w=w,tag=tag,full=full,dk=dk)
 def G(page,qs,w=1,tag=None):return dict(k='gen',page=page,qs=qs,cr='',w=w,tag=tag)
 def V(s,o=0,w=1,tag=None):return dict(k='vid',s=s,o=o,cr=D3,w=w,tag=tag)
 P5='px_5721672.jpg';P5L='px_5721671.jpg';PHW='px_7345454.jpg';PBP='px_7345452.jpg';PBP2='px_7345455.jpg';PMAN='px_6249103.jpg';PMAN2='px_6249094.jpg';PDOC='px_5215016.jpg'
@@ -68,8 +68,8 @@ REEL=[
 ('v2',[C('bloodstream.mp4')],["That push against","the artery walls","is your "+E("blood pressure")]),
 ('v3',[C('healthy_artery.mp4')],["Healthy arteries","are "+E("stretchy"),"They give a little","with every beat"]),
 ('v4',[C('artery_prog.mp4',w=1.2,tag='Fatty build-up over the years',full=True),I(CLOG,SA,a=(0.55,0.42,1.0),b=(0.55,0.42,1.12),tag='Fatty build-up inside an artery')],["But when pressure","stays "+E("too high")+" for years","the walls get",E("stiff")+" and "+E("narrow"),"and "+E("fatty material"),"can build up"]),
-('n3',[C('brain_clot.mp4',w=1.2,tag='A clot blocking a brain artery',full=True),I(STR,SA,a=(0.73,0.5,1.0),b=(0.70,0.48,1.08),tag='A burst brain artery')],["If an artery","to the "+E("brain"),"gets "+E("blocked")+" or "+E("bursts"),"it can cause a",E("stroke")]),
-('v5',[I(LVH,LY,m='fit',a=(0.5,0.5,1.0),b=(0.5,0.5,1.07),tag='A thickened heart wall'),V('heart_big')],["Your heart has to",E("work harder"),"and your risk of",E("heart attack")+" or "+E("stroke"),"goes up"]),
+('n3',[C('brain_clot.mp4',w=1.2,tag='A clot blocking a brain artery',full=True),C('brain_leak.mp4',tag='A burst brain artery',full=True,dk=True)],["If an artery","to the "+E("brain"),"gets "+E("blocked")+" or "+E("bursts"),"it can cause a",E("stroke")]),
+('v5',[C('heart_thick.mp4',tag='A thickened heart wall',full=True)],["Your heart has to",E("work harder"),"and your risk of",E("heart attack")+" or "+E("stroke"),"goes up"]),
 ('v6',[C('bloodstream.mp4',o=1.5)],["Most people","feel "+E("nothing"),"It usually has",E("no symptoms")]),
 ('v7',[G('monitor.html','s=142&d=91&p=74')],[E("Black African")+" or",E("Black Caribbean")+" background?","Your risk is "+E("higher"),"Get checked at a",E("pharmacy")+" or "+E("GP surgery")]),
 ('n1',[G('phone.html','n=111')],["Worried?","Speak to your "+E("GP"),"a "+E("pharmacist"),"or "+E("NHS 111")]),
@@ -85,8 +85,8 @@ WEB=[
 ('v10',[G('monitor.html','s=142&d=91&p=74&v=140%2F90%20or%20higher%3A%20high')],[E("140/90")+" or higher","at a check","counts as "+E("high"),"At home:",E("135/85")+" or higher"]),
 ('v11',[C('healthy_artery.mp4')],["Healthy arteries",E("stretch")+" with each beat","then "+E("spring back")]),
 ('v12',[C('artery_prog.mp4',w=1.2,tag='Fatty build-up over the years',full=True),I(NVD,BL,m='fit',a=(0.5,0.5,1.0),b=(0.5,0.5,1.04),tag='Healthy vs narrowed artery'),I(SPEC,UT,a=(0.5,0.45,1.0),b=(0.5,0.45,1.08),tag='Real build-up, removed in surgery')],["Years of high pressure",E("damage")+" artery walls","They lose","their "+E("stretchiness"),E("stiffer")+" and "+E("narrower"),"easier for "+E("fatty material"),"to build up"]),
-('v13',[C('brain_clot.mp4',w=1.2,tag='A clot blocking a brain artery',full=True),I(STR,SA,a=(0.73,0.5,1.0),b=(0.70,0.48,1.08),tag='A burst brain artery'),I(KID,SA,a=(0.5,0.5,1.0),b=(0.5,0.5,1.08),tag='A damaged kidney')],["A narrowed artery","to the "+E("brain"),"blocked, or bursts","can cause a "+E("stroke"),"It can also harm","your "+E("kidneys")+" and "+E("eyes")]),
-('v14',[I(LVH,LY,m='fit',tag='A thickened heart wall'),V('heart_big')],["Your heart",E("works harder"),"and can become",E("enlarged"),"The good news:","it can be "+E("controlled"),"even "+E("reversed"),"when pressure comes down"]),
+('v13',[C('brain_clot.mp4',w=1.2,tag='A clot blocking a brain artery',full=True),C('brain_leak.mp4',tag='A burst brain artery',full=True,dk=True),I(KID,SA,a=(0.5,0.5,1.0),b=(0.5,0.5,1.08),tag='A damaged kidney')],["A narrowed artery","to the "+E("brain"),"blocked, or bursts","can cause a "+E("stroke"),"It can also harm","your "+E("kidneys")+" and "+E("eyes")]),
+('v14',[C('heart_thick.mp4',w=1.3,tag='A thickened heart wall',full=True),I(LVH,LY,m='fit',tag='A thickened heart wall')],["Your heart",E("works harder"),"and can become",E("enlarged"),"The good news:","it can be "+E("controlled"),"even "+E("reversed"),"when pressure comes down"]),
 ('x6',[I(HART,SA,a=(0.45,0.5,1.0),b=(0.5,0.5,1.08),tag='A clogged heart artery'),V('heart_big',1)],["Untreated, it raises","your risk of",E("heart disease"),E("heart attacks")+", "+E("strokes"),E("heart failure"),E("kidney disease"),"and "+E("vascular dementia")]),
 ('v15',[C('bloodstream.mp4',o=1.5)],["Why don't more people","know they have it?","It usually has",E("no symptoms"),"You can feel","completely "+E("fine")]),
 ('v17',[G('icons.html','set=who')],["Higher risk:",E("getting older"),E("close relatives")+" with it",E("Black African")+",",E("Black Caribbean"),"or "+E("South Asian")+" background"]),
@@ -104,7 +104,7 @@ WEB=[
 ('l17',[V('heart_beat',3)],["Follow the",E("Igbo Healthcare"),E("Professionals Network"),E("IHPN-UK"),"for more health guides"],'end&s=web&c=1'),
 ]
 TL=REEL if MODE=='reel' else WEB
-def bk(v):return ('basedk_' if v['k']=='gen' else 'base_')+key(v['cr'])
+def bk(v):return ('basedk_' if v['k']=='gen' or v.get('dk') else 'base_')+key(v['cr'])
 def key(s):return re.sub('[^a-z0-9]','_',s.lower())[:60]
 jobs={};plan=[]
 for i,row in enumerate(TL):
@@ -117,7 +117,7 @@ for i,row in enumerate(TL):
     if end:
         n='card_'+key(end);jobs[n]='m='+end;items.append((n,L-2.2,L+1))
     for v in vis:
-        jobs[bk(v)]='m=base&r='+urllib.parse.quote(v['cr'])+('&dk=1' if v['k']=='gen' else '')
+        jobs[bk(v)]='m=base&r='+urllib.parse.quote(v['cr'])+('&dk=1' if v['k']=='gen' or v.get('dk') else '')
         if v.get('tag'):jobs['tag_'+key(v['tag'])]='m=tag&t='+urllib.parse.quote(v['tag'])
     plan.append(dict(vo=vo,vis=vis,L=L,items=items))
 json.dump(list(jobs.items()),open(f'{W}/ovjobs.json','w'))
