@@ -71,7 +71,7 @@ REEL=[
 ('n3',[C('brain_clot.mp4',w=1.2,tag='A clot blocking a brain artery',full=True),C('brain_leak.mp4',tag='A burst brain artery',full=True,dk=True)],["If an artery","to the "+E("brain"),"gets "+E("blocked")+" or "+E("bursts"),"it can cause a",E("stroke")]),
 ('v5',[C('heart_thick.mp4',tag='A thickened heart wall',full=True)],["Your heart has to",E("work harder"),"and your risk of",E("heart attack")+" or "+E("stroke"),"goes up"]),
 ('v6',[C('bloodstream.mp4',o=1.5)],["Most people","feel "+E("nothing"),"It usually has",E("no symptoms")]),
-('v7',[G('monitor.html','s=142&d=91&p=74')],[E("Black African")+" or",E("Black Caribbean")+" background?","Your risk is "+E("higher"),"Get checked at a",E("pharmacy")+" or "+E("GP surgery")]),
+('v7',[C('pharmacy.mp4',dk='pill',tag='A pharmacy blood pressure check')],[E("Black African")+" or",E("Black Caribbean")+" background?","Your risk is "+E("higher"),"Get checked at a",E("pharmacy")+" or "+E("GP surgery")]),
 ('n1',[G('phone.html','n=111')],["Worried?","Speak to your "+E("GP"),"a "+E("pharmacist"),"or "+E("NHS 111")]),
 ('l7',[V('heart_beat',3)],["Follow the",E("Igbo Healthcare"),E("Professionals Network"),E("IHPN-UK"),"Full video:",E("ihpnuk.github.io")],'end&s=reel&c=1'),
 ]
@@ -80,7 +80,7 @@ WEB=[
 ('v2',[C('bloodstream.mp4')],["That push against","the artery walls","is your "+E("blood pressure")]),
 ('v8',[V('heart_beat',2)],["Each heartbeat has",E("two moments"),"As your heart "+E("squeezes"),"pressure "+E("peaks"),"The top number:",E("systolic")]),
 ('v9',[C('bloodstream.mp4',o=1.0,w=1.3),I(FLOW,SA,a=(0.25,0.5,1.0),b=(0.60,0.5,1.05))],["As your heart "+E("relaxes"),"pressure falls","to its "+E("lowest"),"The bottom number:",E("diastolic")]),
-('x1',[G('monitor.html','s=124&d=78&p=70')],["A test takes","a "+E("couple of minutes"),"A "+E("cuff")+" goes around","your "+E("upper arm"),"It may feel "+E("tight"),"for a few seconds"]),
+('x1',[C('pharmacy.mp4',dk='pill')],["A test takes","a "+E("couple of minutes"),"A "+E("cuff")+" goes around","your "+E("upper arm"),"It may feel "+E("tight"),"for a few seconds"]),
 ('x2',[G('monitor.html','s=126&d=79&p=69')],["It may be done",E("twice"),"to make sure","it's "+E("accurate")]),
 ('v10',[G('monitor.html','s=142&d=91&p=74&v=140%2F90%20or%20higher%3A%20high')],[E("140/90")+" or higher","at a check","counts as "+E("high"),"At home:",E("135/85")+" or higher"]),
 ('v11',[C('healthy_artery.mp4')],["Healthy arteries",E("stretch")+" with each beat","then "+E("spring back")]),
@@ -92,9 +92,9 @@ WEB=[
 ('v17',[G('icons.html','set=who')],["Higher risk:",E("getting older"),E("close relatives")+" with it",E("Black African")+",",E("Black Caribbean"),"or "+E("South Asian")+" background"]),
 ('x5',[G('icons.html','set=risk')],["Other risks:","too much "+E("salt"),"being "+E("overweight"),E("smoking"),"too much "+E("alcohol"),"long-term "+E("stress")]),
 ('l15',[G('monitor.html','s=138&d=86&p=72')],[E("40 or over")+"?","Not checked","for "+E("5 years")+"?","Get checked at a",E("pharmacy")+" or "+E("GP surgery")]),
-('x4',[G('monitor.html','s=131&d=82&p=71')],["Many pharmacies offer",E("free checks"),"if you're "+E("40 or over")]),
+('x4',[C('pharm_talk.mp4',dk='pill')],["Many pharmacies offer",E("free checks"),"if you're "+E("40 or over")]),
 ('v16',[G('monitor.html','s=148&d=93&p=88')],["Clinic readings","can run "+E("high"),"if you're "+E("nervous"),"Your GP may ask you","to check "+E("at home"),"at least "+E("2 readings"),E("morning")+" and "+E("evening"),"over a few days"]),
-('x3',[G('icons.html','set=home',w=1),G('monitor.html','s=129&d=80&p=68',w=1.2)],["At home:","take a reading","write it down","wait "+E("1 minute"),"then do it "+E("again"),E("morning")+" and "+E("evening")]),
+('x3',[C('home.mp4',w=1.4,full=True,dk='pill',tag='Checking at home'),G('icons.html','set=home',w=1)],["At home:","take a reading","write it down","wait "+E("1 minute"),"then do it "+E("again"),E("morning")+" and "+E("evening")]),
 ('v18',[G('icons.html','set=help')],["Lowering it",E("even a little")+" helps","Cut down on "+E("salt"),E("150 minutes"),"of exercise a week","alcohol under "+E("14 units"),"and "+E("don't smoke")]),
 ('x7',[C('healthy_artery.mp4',o=0.5)],["A "+E("balanced diet"),E("regular exercise"),"and a "+E("healthy weight"),"all help","Go easy on "+E("caffeine")]),
 ('x8',[G('icons.html','set=meds')],["A GP usually offers",E("medicine")+" if it's","very high, your risk","is higher, or it stays high","after "+E("lifestyle changes"),"Most are "+E("tablets"),E("once a day")]),
@@ -104,7 +104,7 @@ WEB=[
 ('l17',[V('heart_beat',3)],["Follow the",E("Igbo Healthcare"),E("Professionals Network"),E("IHPN-UK"),"for more health guides"],'end&s=web&c=1'),
 ]
 TL=REEL if MODE=='reel' else WEB
-def bk(v):return ('basedk_' if v['k']=='gen' or v.get('dk') else 'base_')+key(v['cr'])
+def bk(v):return ('basepl_' if v.get('dk')=='pill' else 'basedk_' if v['k']=='gen' or v.get('dk') else 'base_')+key(v['cr'])
 def key(s):return re.sub('[^a-z0-9]','_',s.lower())[:60]
 jobs={};plan=[]
 for i,row in enumerate(TL):
@@ -117,7 +117,7 @@ for i,row in enumerate(TL):
     if end:
         n='card_'+key(end);jobs[n]='m='+end;items.append((n,L-2.2,L+1))
     for v in vis:
-        jobs[bk(v)]='m=base&r='+urllib.parse.quote(v['cr'])+('&dk=1' if v['k']=='gen' or v.get('dk') else '')
+        jobs[bk(v)]='m=base&r='+urllib.parse.quote(v['cr'])+('&dk=2' if v.get('dk')=='pill' else '&dk=1' if v['k']=='gen' or v.get('dk') else '')
         if v.get('tag'):jobs['tag_'+key(v['tag'])]='m=tag&t='+urllib.parse.quote(v['tag'])
     plan.append(dict(vo=vo,vis=vis,L=L,items=items))
 json.dump(list(jobs.items()),open(f'{W}/ovjobs.json','w'))
