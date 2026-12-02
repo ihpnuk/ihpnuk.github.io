@@ -58,7 +58,7 @@ def render_img(v,L,out):
     p.stdin.close();p.wait()
 E=lambda x:'<em>'+x+'</em>'
 def I(f,cr,m='fill',a=(0.5,0.5,1.0),b=(0.5,0.5,1.08),tag=None,w=1,**k):return dict(k='img',f=f,cr=cr,m=m,a=a,b=b,tag=tag,w=w,**k)
-def C(f,o=0,w=1,tag=None):return dict(k='clip',f=f,o=o,cr='AI illustration',w=w,tag=tag)
+def C(f,o=0,w=1,tag=None,full=False):return dict(k='clip',f=f,o=o,cr='AI illustration',w=w,tag=tag,full=full)
 def G(page,qs,w=1,tag=None):return dict(k='gen',page=page,qs=qs,cr='',w=w,tag=tag)
 def V(s,o=0,w=1,tag=None):return dict(k='vid',s=s,o=o,cr=D3,w=w,tag=tag)
 P5='px_5721672.jpg';P5L='px_5721671.jpg';PHW='px_7345454.jpg';PBP='px_7345452.jpg';PBP2='px_7345455.jpg';PMAN='px_6249103.jpg';PMAN2='px_6249094.jpg';PDOC='px_5215016.jpg'
@@ -66,9 +66,9 @@ NVD='c/F_b0052.png';BST='c/F_b0836.png';CLOG='c/sa_artery_0.jpg';FLOW='c/sa_athe
 REEL=[
 ('v1',[V('heart_beat')],["Every "+E("heartbeat"),"pushes blood out","into your "+E("arteries")]),
 ('v2',[C('bloodstream.mp4')],["That push against","the artery walls","is your "+E("blood pressure")]),
-('v3',[V('xsec_healthy')],["Healthy arteries","are "+E("stretchy"),"They give a little","with every beat"]),
-('v4',[I(NVD,BL,m='fit',a=(0.5,0.5,1.0),b=(0.5,0.5,1.04),w=1.1,tag='Healthy vs narrowed artery'),I(CLOG,SA,a=(0.55,0.42,1.0),b=(0.55,0.42,1.12),tag='Fatty build-up inside an artery')],["But when pressure","stays "+E("too high")+" for years","the walls get",E("stiff")+" and "+E("narrow"),"and "+E("fatty material"),"can build up"]),
-('n3',[I(BST,BL,m='fit',fw=820,y=720,tag='A clot blocking a brain artery'),I(STR,SA,a=(0.73,0.5,1.0),b=(0.70,0.48,1.08),tag='A burst brain artery')],["If an artery","to the "+E("brain"),"gets "+E("blocked")+" or "+E("bursts"),"it can cause a",E("stroke")]),
+('v3',[C('healthy_artery.mp4')],["Healthy arteries","are "+E("stretchy"),"They give a little","with every beat"]),
+('v4',[C('artery_prog.mp4',w=1.2,tag='Fatty build-up over the years',full=True),I(CLOG,SA,a=(0.55,0.42,1.0),b=(0.55,0.42,1.12),tag='Fatty build-up inside an artery')],["But when pressure","stays "+E("too high")+" for years","the walls get",E("stiff")+" and "+E("narrow"),"and "+E("fatty material"),"can build up"]),
+('n3',[C('brain_clot.mp4',w=1.2,tag='A clot blocking a brain artery',full=True),I(STR,SA,a=(0.73,0.5,1.0),b=(0.70,0.48,1.08),tag='A burst brain artery')],["If an artery","to the "+E("brain"),"gets "+E("blocked")+" or "+E("bursts"),"it can cause a",E("stroke")]),
 ('v5',[I(LVH,LY,m='fit',a=(0.5,0.5,1.0),b=(0.5,0.5,1.07),tag='A thickened heart wall'),V('heart_big')],["Your heart has to",E("work harder"),"and your risk of",E("heart attack")+" or "+E("stroke"),"goes up"]),
 ('v6',[C('bloodstream.mp4',o=1.5)],["Most people","feel "+E("nothing"),"It usually has",E("no symptoms")]),
 ('v7',[G('monitor.html','s=142&d=91&p=74')],[E("Black African")+" or",E("Black Caribbean")+" background?","Your risk is "+E("higher"),"Get checked at a",E("pharmacy")+" or "+E("GP surgery")]),
@@ -83,9 +83,9 @@ WEB=[
 ('x1',[G('monitor.html','s=124&d=78&p=70')],["A test takes","a "+E("couple of minutes"),"A "+E("cuff")+" goes around","your "+E("upper arm"),"It may feel "+E("tight"),"for a few seconds"]),
 ('x2',[G('monitor.html','s=126&d=79&p=69')],["It may be done",E("twice"),"to make sure","it's "+E("accurate")]),
 ('v10',[G('monitor.html','s=142&d=91&p=74&v=140%2F90%20or%20higher%3A%20high')],[E("140/90")+" or higher","at a check","counts as "+E("high"),"At home:",E("135/85")+" or higher"]),
-('v11',[V('xsec_healthy')],["Healthy arteries",E("stretch")+" with each beat","then "+E("spring back")]),
-('v12',[I(NVD,BL,m='fit',a=(0.5,0.5,1.0),b=(0.5,0.5,1.04),w=1.2,tag='Healthy vs narrowed artery'),I(CLOG,SA,a=(0.55,0.42,1.0),b=(0.55,0.42,1.12),tag='Fatty build-up inside an artery'),I(SPEC,UT,a=(0.5,0.45,1.0),b=(0.5,0.45,1.08),tag='Real build-up, removed in surgery')],["Years of high pressure",E("damage")+" artery walls","They lose","their "+E("stretchiness"),E("stiffer")+" and "+E("narrower"),"easier for "+E("fatty material"),"to build up"]),
-('v13',[I(BST,BL,m='fit',fw=820,y=720,tag='A clot blocking a brain artery'),I(STR,SA,a=(0.73,0.5,1.0),b=(0.70,0.48,1.08),tag='A burst brain artery'),I(KID,SA,a=(0.5,0.5,1.0),b=(0.5,0.5,1.08),tag='A damaged kidney')],["A narrowed artery","to the "+E("brain"),"blocked, or bursts","can cause a "+E("stroke"),"It can also harm","your "+E("kidneys")+" and "+E("eyes")]),
+('v11',[C('healthy_artery.mp4')],["Healthy arteries",E("stretch")+" with each beat","then "+E("spring back")]),
+('v12',[C('artery_prog.mp4',w=1.2,tag='Fatty build-up over the years',full=True),I(NVD,BL,m='fit',a=(0.5,0.5,1.0),b=(0.5,0.5,1.04),tag='Healthy vs narrowed artery'),I(SPEC,UT,a=(0.5,0.45,1.0),b=(0.5,0.45,1.08),tag='Real build-up, removed in surgery')],["Years of high pressure",E("damage")+" artery walls","They lose","their "+E("stretchiness"),E("stiffer")+" and "+E("narrower"),"easier for "+E("fatty material"),"to build up"]),
+('v13',[C('brain_clot.mp4',w=1.2,tag='A clot blocking a brain artery',full=True),I(STR,SA,a=(0.73,0.5,1.0),b=(0.70,0.48,1.08),tag='A burst brain artery'),I(KID,SA,a=(0.5,0.5,1.0),b=(0.5,0.5,1.08),tag='A damaged kidney')],["A narrowed artery","to the "+E("brain"),"blocked, or bursts","can cause a "+E("stroke"),"It can also harm","your "+E("kidneys")+" and "+E("eyes")]),
 ('v14',[I(LVH,LY,m='fit',tag='A thickened heart wall'),V('heart_big')],["Your heart",E("works harder"),"and can become",E("enlarged"),"The good news:","it can be "+E("controlled"),"even "+E("reversed"),"when pressure comes down"]),
 ('x6',[I(HART,SA,a=(0.45,0.5,1.0),b=(0.5,0.5,1.08),tag='A clogged heart artery'),V('heart_big',1)],["Untreated, it raises","your risk of",E("heart disease"),E("heart attacks")+", "+E("strokes"),E("heart failure"),E("kidney disease"),"and "+E("vascular dementia")]),
 ('v15',[C('bloodstream.mp4',o=1.5)],["Why don't more people","know they have it?","It usually has",E("no symptoms"),"You can feel","completely "+E("fine")]),
@@ -96,7 +96,7 @@ WEB=[
 ('v16',[G('monitor.html','s=148&d=93&p=88')],["Clinic readings","can run "+E("high"),"if you're "+E("nervous"),"Your GP may ask you","to check "+E("at home"),"at least "+E("2 readings"),E("morning")+" and "+E("evening"),"over a few days"]),
 ('x3',[G('icons.html','set=home',w=1),G('monitor.html','s=129&d=80&p=68',w=1.2)],["At home:","take a reading","write it down","wait "+E("1 minute"),"then do it "+E("again"),E("morning")+" and "+E("evening")]),
 ('v18',[G('icons.html','set=help')],["Lowering it",E("even a little")+" helps","Cut down on "+E("salt"),E("150 minutes"),"of exercise a week","alcohol under "+E("14 units"),"and "+E("don't smoke")]),
-('x7',[V('xsec_healthy',1)],["A "+E("balanced diet"),E("regular exercise"),"and a "+E("healthy weight"),"all help","Go easy on "+E("caffeine")]),
+('x7',[C('healthy_artery.mp4',o=0.5)],["A "+E("balanced diet"),E("regular exercise"),"and a "+E("healthy weight"),"all help","Go easy on "+E("caffeine")]),
 ('x8',[G('icons.html','set=meds')],["A GP usually offers",E("medicine")+" if it's","very high, your risk","is higher, or it stays high","after "+E("lifestyle changes"),"Most are "+E("tablets"),E("once a day")]),
 ('x9',[G('phone.html','n=111')],["Call "+E("NHS 111")+" if you often","have "+E("headaches"),"or "+E("blurred vision"),"or chest pain","that "+E("comes and goes")]),
 ('x10',[G('phone.html','n=999')],["Call "+E("999"),"for sudden "+E("chest pain"),"that does "+E("not go away"),"It could be a",E("heart attack")]),
@@ -134,8 +134,8 @@ for i,p in enumerate(plan):
         elif v['k']=='gen':
             subprocess.run(['node',os.path.join(HERE,'monitor.cjs'),v['qs'],f'{Lj:.3f}',raw],check=True,env=dict(os.environ,PAGE=v['page']),stdin=subprocess.DEVNULL)
         elif v['k']=='clip':
-            m=os.path.join(MED,v['f']);sd=dur(m);sp=max(1.0,Lj/(sd-v['o']-0.05))
-            run(f"ffmpeg -v error -y -i {m} -vf \"trim=start={v['o']},setpts=PTS-STARTPTS,setpts={sp:.4f}*PTS,fps={FPS},scale={FW}:{FH},trim=duration={Lj:.3f},setpts=PTS-STARTPTS\" -an -r {FPS} -c:v libx264 -crf 16 {raw}")
+            m=os.path.join(MED,v['f']);sd=dur(m);sp=(Lj/(sd-v['o']-0.05)) if v.get('full') else max(1.0,Lj/(sd-v['o']-0.05))
+            run(f"ffmpeg -v error -y -i {m} -vf \"trim=start={v['o']},setpts=PTS-STARTPTS,setpts={sp:.4f}*PTS,fps={FPS},scale={FW}:{FH}:flags=lanczos,trim=duration={Lj:.3f},setpts=PTS-STARTPTS\" -an -r {FPS} -c:v libx264 -crf 16 {raw}")
         else:
             m=shot(v['s']);sd=dur(m);sp=max(1.0,Lj/(sd-v['o']-0.1))
             run(f"ffmpeg -v error -y -i {m} -vf \"trim=start={v['o']},setpts=PTS-STARTPTS,setpts={sp:.4f}*PTS,trim=duration={Lj:.3f},setpts=PTS-STARTPTS\" -r {FPS} -c:v libx264 -crf 16 {raw}")
@@ -160,11 +160,11 @@ for i,p in enumerate(plan):
     fil.append(f"{src}format=yuv420p[v]")
     run(f"ffmpeg -v error -y {' '.join(ins)} -filter_complex \"{';'.join(fil)}\" -map [v] -t {p['L']:.3f} -r {FPS} -c:v libx264 -crf 16 {o}")
     segs.append((o,p['L']))
-cur=segs[0][0];acc=segs[0][1]
+acc=segs[0][1];chain=[];prev='[0:v]'
 for k,(s,L) in enumerate(segs[1:],1):
-    nxt=f'{W}/seg/{MODE}_join{k:02d}.mp4'
-    run(f"ffmpeg -v error -y -i {cur} -i {s} -filter_complex \"[0:v][1:v]xfade=transition=fade:duration={XF}:offset={acc-XF:.3f},format=yuv420p[v]\" -map [v] -c:v libx264 -crf 16 {nxt}")
-    cur=nxt;acc+=L-XF
+    chain.append(f"{prev}[{k}:v]xfade=transition=fade:duration={XF}:offset={acc-XF:.3f}[x{k}]");prev=f'[x{k}]';acc+=L-XF
+cur=f'{W}/seg/{MODE}_joined.mp4'
+run(f"ffmpeg -v error -y {' '.join('-i '+s for s,L in segs)} -filter_complex \"{';'.join(chain)};{prev}format=yuv420p[v]\" -map [v] -c:v libx264 -crf 16 {cur}")
 starts=[];t=0
 for k,(s,L) in enumerate(segs):starts.append(t+PAD_IN);t+=L-XF
 total=dur(cur)
