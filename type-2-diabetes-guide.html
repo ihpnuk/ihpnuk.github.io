@@ -117,7 +117,10 @@
 .forms .must{background:#e3f1e7;color:#1f5a36;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:10px;white-space:nowrap}
 .forms .opt{background:#f3f5f3;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:10px;white-space:nowrap}
 @media (max-width:760px){.req,.forms{grid-template-columns:1fr}.hours th,.hours td{padding:10px 12px}}
-.stats{list-style:none;padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.glance-h{margin:0;font-size:1.2rem}
+.ticks{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.ticks li{background:#eef6f0;border-radius:12px;padding:12px 14px 12px 40px;position:relative;font-weight:600}.ticks li::before{content:"\2713";position:absolute;left:14px;top:11px;color:#2a6b43;font-weight:800}
+.myth{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:12px 16px;margin:8px 0}.myth b{color:#8a2a22}
+.stats{list-style:none;padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .stats li{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;padding:16px}
 .stats b{display:block;font-family:'Playfair Display',serif;color:var(--green);font-size:2rem;line-height:1.1}.stats span{display:block;font-size:.92rem;margin-top:6px}
 .signs{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
@@ -128,7 +131,7 @@
 .food h3{margin:0 0 6px;font-family:'Playfair Display',serif;color:var(--green);font-size:1.15rem}.food h3 span{color:var(--gold);margin-right:6px}.food ul{margin:8px 0 0 18px;padding:0}.food li{margin:4px 0;font-size:.95rem}
 .urgent2{background:#fff6f4;border:2px solid #c8443b;border-left-width:8px;border-radius:16px;padding:16px 20px;margin:16px 0}
 .urgent2 b{color:#8a2a22}
-@media (max-width:760px){.stats,.signs{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.stats,.signs{grid-template-columns:1fr 1fr}.ticks{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json" id="seo-ld">
 {
@@ -222,33 +225,35 @@
 <section class="page-hero"><div class="wrap">
   <nav class="eyebrow" aria-label="Breadcrumb"><a href="learn.html">Learn</a> &bull; Health guide</nav>
   <h1>Type 2 diabetes: what our community needs to know</h1>
-  <p class="lead">Type 2 diabetes is two to four times more likely in people of Black African descent, and it can start from age 25. Many people have it for years without knowing. Here is how to spot it, get checked for free, and lower your risk without giving up the food we love.</p>
+  <p class="lead">Type 2 diabetes is two to four times more likely in people of Black African descent, and our risk counts from age 25, not 40. Many people have it for years without knowing. Here is how to spot it, get checked for free, and lower your risk without giving up the food we love.</p>
 </div></section>
 <section class="g-first">
   <div class="wrap g-wrap">
     <div class="g-top">
       <figure class="g-photo"><img src="assets/learn/diabetes-hero.webp" width="800" height="1000" alt="A smiling Black female doctor with braided hair and a stethoscope in a bright clinic." fetchpriority="high"><figcaption>Photo: Pexels (posed by a model).</figcaption></figure>
       <div>
-        <div class="glance"><h2 style="margin:0;font-size:1.2rem">Three things to do this month</h2><ol>
+        <div class="glance"><h2 class="glance-h">Three things to do this month</h2><ol>
           <li><strong>Check your risk in 5 minutes</strong> with Diabetes UK&rsquo;s free <a href="https://riskscore.diabetes.org.uk/" target="_blank" rel="noopener">Know Your Risk tool<span class="sr"> (opens in new tab)</span></a>. You&rsquo;ll need a tape measure and scales.</li>
           <li><strong>Measure your waist.</strong> Try to keep it to less than half your height.</li>
           <li><strong>Ask Mama and Papa.</strong> If a parent, brother or sister has type 2 diabetes, tell your GP: it raises your risk.</li></ol></div>
         <nav class="toc" aria-label="In this guide"><b>In this guide</b><ol>
-          <li><a href="#numbers">The numbers</a></li><li><a href="#risk">Are you at higher risk?</a></li><li><a href="#signs">The signs</a></li><li><a href="#checked">Getting checked</a></li><li><a href="#pre">Prediabetes: the warning stage</a></li><li><a href="#food">Our food, our sugar: 6 things to look at</a></li><li><a href="#living">If you have type 2 diabetes</a></li><li><a href="#remission">Can it go away?</a></li></ol></nav>
+          <li><a href="#numbers">The numbers</a></li><li><a href="#risk">Are you at higher risk?</a></li><li><a href="#signs">The signs</a></li><li><a href="#checked">Getting checked</a></li><li><a href="#pre">Prediabetes: the warning stage</a></li><li><a href="#food">Our food, our sugar: 6 things to look at</a></li><li><a href="#myths">Myths we hear</a></li><li><a href="#living">If you have type 2 diabetes</a></li><li><a href="#remission">Can it go away?</a></li></ol></nav>
       </div>
     </div>
 
     <h2 id="numbers">The numbers</h2>
     <ul class="stats">
       <li><b>2 to 4&times;</b><span>more likely in people of Black African or African-Caribbean descent</span></li>
-      <li><b>25</b><span>the age risk starts to rise for Black African people (40 for white people)</span></li>
+      <li><b>25</b><span>the age our risk counts from (40 for white people)</span></li>
       <li><b>1.3m</b><span>people in the UK may have type 2 diabetes without knowing it</span></li>
       <li><b>1 in 12</b><span>people are estimated to have prediabetes</span></li>
+      <li><b>6m</b><span>people in the UK live with diabetes, about 9 in 10 of them type 2</span></li>
+      <li><b>&lt; &frac12;</b><span>your height: keep your waist size under this</span></li>
     </ul>
 
     <h2 id="risk">Are you at higher risk?</h2>
     <p>Your risk is higher if any of these apply to you:</p>
-    <ul class="checklist">
+    <ul class="ticks">
       <li>You&rsquo;re over 25 and of Black African or African-Caribbean background</li>
       <li>A parent, brother or sister has type 2 diabetes</li>
       <li>You carry weight around your middle</li>
@@ -273,45 +278,58 @@
     <div class="nations">
       <div><small>Anywhere in the UK</small><b>Know Your Risk</b><span>Free online tool from Diabetes UK. It takes about 5 minutes and tells you if you&rsquo;re at low, medium, high or very high risk.</span><a href="https://riskscore.diabetes.org.uk/" target="_blank" rel="noopener">Check your risk<span class="sr"> (opens in new tab)</span></a></div>
       <div><small>England, age 40 to 74</small><b>NHS Health Check</b><span>Your GP or local council should invite you every 5 years if you don&rsquo;t already have diabetes. It includes your waist and your risk of diabetes. Not been invited? Ask your GP.</span><a href="https://www.nhs.uk/tests-and-treatments/nhs-health-check/" target="_blank" rel="noopener">NHS Health Check<span class="sr"> (opens in new tab)</span></a></div>
-      <div><small>Scotland, Wales, or under 40</small><b>Ask your GP</b><span>If you have risk factors or any of the signs, ask your GP practice for a blood test. Take your Know Your Risk result with you.</span></div>
+      <div><small>Scotland, Wales, or outside 40 to 74</small><b>Ask your GP</b><span>If you have risk factors or any of the signs, ask your GP practice for a blood test. Take your Know Your Risk result with you.</span><a href="https://www.nhs.uk/conditions/type-2-diabetes/symptoms/" target="_blank" rel="noopener">Symptoms and diagnosis<span class="sr"> (opens in new tab)</span></a></div>
     </div>
 
     <h2 id="pre">Prediabetes: the warning stage</h2>
     <p>Prediabetes (sometimes called borderline diabetes) means your blood sugar is higher than it should be, but not high enough to be diabetes. On the HbA1c blood test, that&rsquo;s <strong>42 to 47 mmol/mol</strong>. It usually has no symptoms.</p>
-    <p><strong>The good news: this is the stage where you can turn it around.</strong> In England, your GP practice may refer you to the free <strong>Healthier You NHS Diabetes Prevention Programme</strong>, a nine-month lifestyle programme, in person or online. You can&rsquo;t refer yourself, so ask your GP about it.</p>
+    <p><strong>The good news: this is the stage where you can turn it around.</strong> In England, your GP practice may refer you to the free <strong>Healthier You NHS Diabetes Prevention Programme</strong>, a nine-month lifestyle programme, in person or online. Referral is through your GP practice, so ask about it. You can also ask about the NHS Digital Weight Management Programme.</p>
 
     <h2 id="food">Our food, our sugar: <em>6 things to look at</em></h2>
     <p>Generic advice says &ldquo;cut carbs, eat wholegrains&rdquo;. This is for how many of us really eat. Small changes we&rsquo;ll actually keep, not giving up our food.</p>
     <div class="food">
-      <article><h3><span>1.</span>Keep the swallow, change the ball</h3><p>Pounded yam, eba, fufu, amala and semo are mostly starch, which turns into sugar in the body.</p><ul><li>Make the ball smaller and have more soup.</li><li>Pack the soup with ugu, bitter leaf, okazi, okra or spinach.</li><li>Go back for more soup, not more swallow.</li></ul></article>
+      <article><h3><span>1.</span>Keep the swallow, change the ball</h3><p>Pounded yam, eba, fufu, amala and semo are mostly starch, which the body breaks down into sugar.</p><ul><li>Make the ball smaller and have more soup.</li><li>Pack the soup with ugu, bitter leaf, okazi, okra or spinach.</li><li>Go back for more soup, not more swallow.</li></ul></article>
       <article><h3><span>2.</span>Rice at every party</h3><p>Jollof, fried rice and white rice add up fast, especially with fried plantain on the side.</p><ul><li>Fill half the plate with salad, vegetables or moi moi first.</li><li>Take one scoop of rice, not two.</li><li>Choose grilled or peppered meat and fish over fried.</li></ul></article>
       <article><h3><span>3.</span>The drinks are sugar too</h3><p>Malt drinks, fizzy drinks, Chapman and fruit juice can hold a lot of sugar in one glass.</p><ul><li>Swap to water, sparkling water or diet versions.</li><li>Keep alcohol to 14 units a week at most.</li></ul></article>
       <article><h3><span>4.</span>Small chops and snacks</h3><p>Puff puff, chin chin, meat pies and buns are easy to eat without counting.</p><ul><li>Pick a few at parties, then stop.</li><li>Keep roasted groundnuts (unsalted) or fruit for night shifts instead of the vending machine.</li></ul></article>
-      <article><h3><span>5.</span>On your feet all shift isn&rsquo;t the same as exercise</h3><p>Aim for at least 2.5 hours a week of activity that leaves you a bit out of breath.</p><ul><li>A brisk 20 to 30 minute walk most days does it.</li><li>Dancing at parties counts too.</li></ul></article>
-      <article><h3><span>6.</span>Bitter leaf is not a cure</h3><p>Bitter leaf water, garlic, &ldquo;sugar tea&rdquo; and other remedies from home do not replace diabetes medicine.</p><ul><li>Keep taking your medicine. Talk to your GP before you stop.</li><li>Tell your GP or pharmacist about any herbs or remedies, because some can interact with your medicine.</li></ul></article>
+      <article><h3><span>5.</span>On your feet all shift isn&rsquo;t the same as exercise</h3><p>Aim for at least 2.5 hours a week of activity that leaves you a bit out of breath.</p><ul><li>A brisk 30-minute walk on 5 days a week does it.</li><li>Dancing at parties counts too.</li></ul></article>
+      <article><h3><span>6.</span>Bitter leaf is not a cure</h3><p>Bitter leaf water, garlic, herbal mixtures and other remedies from home do not replace diabetes medicine.</p><ul><li>Keep taking your medicine. Talk to your GP before you stop.</li><li>Tell your GP or pharmacist about any herbs or remedies, because some can interact with your medicine.</li></ul></article>
     </div>
+
+    <h2 id="myths">Myths we hear</h2>
+    <div class="myth"><b>&ldquo;Only people who eat a lot of sugar get it.&rdquo;</b> Your age, background, family history, weight around the middle and how active you are all raise your risk. Starchy food and sugary drinks matter too.</div>
+    <div class="myth"><b>&ldquo;Slim people can&rsquo;t get it.&rdquo;</b> Being overweight raises the risk, but background and family history matter too. For us, a BMI that looks &ldquo;normal&rdquo; on a standard chart can already be overweight.</div>
+    <div class="myth"><b>&ldquo;I feel fine now, so I can stop my tablets.&rdquo;</b> Don&rsquo;t stop your medicine unless a health professional tells you to.</div>
+    <div class="myth"><b>&ldquo;If I needed a test, I&rsquo;d feel ill.&rdquo;</b> Prediabetes usually has no symptoms, and many people have type 2 diabetes for years without knowing. That&rsquo;s why checks matter.</div>
 
     <h2 id="living">If you have type 2 diabetes</h2>
     <p>Type 2 diabetes is a long-term condition, but many people live well with it. With good care you should get:</p>
-    <ul class="checklist">
+    <ul class="ticks">
       <li>An HbA1c blood test every 3 to 6 months</li>
       <li>Weight, blood pressure, cholesterol and kidney checks at least once a year</li>
       <li>A foot check every 1 to 2 years</li>
       <li>Diabetic eye screening every 1 to 2 years</li>
       <li>A free course about living with diabetes, within a year of diagnosis</li>
-      <li>Medicine if you need it, often metformin first</li>
+      <li>Medicine if you need it: usually metformin and an SGLT2 inhibitor, and insulin if others don&rsquo;t help</li>
     </ul>
-    <div class="urgent2"><b>Feeling ill?</b> If you have vomiting, diarrhoea or a very high temperature while taking diabetes medicine, speak to a doctor or call NHS 111. Don&rsquo;t stop your medicine unless a health professional tells you to.</div>
+    <div class="urgent2"><b>Feeling ill?</b> If you have vomiting, diarrhoea or a very high temperature while taking diabetes medicine, speak to a doctor. Don&rsquo;t stop your medicine unless a health professional tells you to.<br><br><b>Call 999 or go to A&amp;E</b> if you think your blood sugar is high and you: feel or are sick or have stomach pain; are breathing faster than usual; feel very drowsy or confused; or your breath smells fruity. These can be signs of a dangerous condition called diabetic ketoacidosis. Don&rsquo;t drive yourself to A&amp;E.</div>
+    <div class="cards4 two">
+      <div><b>Low blood sugar (a &ldquo;hypo&rdquo;)</b><span>Can happen if you take insulin or some tablets such as gliclazide. Signs include feeling hungry, dizzy, sweaty, shaky or confused. Have a small glass of fruit juice or sugary fizzy drink, or 5 glucose tablets, then check again after 10 to 15 minutes. <strong>Call 999</strong> if someone is unconscious or not responding normally. Make sure your family knows the signs.</span></div>
+      <div><b>Fasting, travel and remedies</b><span><span class="tip">Our tip</span> Planning a church fast or a long trip home? Talk to your GP or pharmacist first if you take diabetes medicine, and pack enough medicine for the whole trip in your hand luggage.</span></div>
+    </div>
+    <div class="colleague"><b>If Mama or Papa has diabetes</b><p><span class="tip">Our tip</span> Go to an appointment with them, help them keep up with the checks above, and write down their HbA1c number each time. And get checked yourself: a parent with type 2 diabetes raises your own risk.</p></div>
+    <div class="colleague"><b>Pregnant?</b><p>If you&rsquo;re of Black or African-Caribbean origin, even if you were born in the UK, you should be offered screening for gestational diabetes (diabetes in pregnancy). Ask your midwife.</p></div>
     <p><strong>Don&rsquo;t start a very strict, low-calorie diet on your own</strong> if you have diabetes: talk to your GP or diabetes team first.</p>
 
     <h2 id="remission">Can it go away?</h2>
     <p>For some people, yes. In England, the NHS Type 2 Diabetes Path to Remission Programme offers a <strong>free 12-week low-calorie diet of soups and shakes</strong> (800 to 900 calories a day), with support. In research, almost half of people who took part put their diabetes into remission.</p>
     <p>It&rsquo;s for people aged 18 to 65, diagnosed in the last 6 years, with a BMI over 25 for Black, Asian and other ethnic groups (over 27 for white people). Ask your GP if you could be referred.</p>
-    <div class="colleague"><b>Look after your heart too</b><p>Diabetes and high blood pressure often go together. Read our <a href="high-blood-pressure-2026.html">blood pressure guide and videos</a>.</p></div>
+    <div class="colleague"><b>For healthcare professionals</b><p>Remember the lower thresholds for Black African and African-Caribbean patients: risk counts from age 25, overweight starts at BMI 23 and obesity at 27.5, and Path to Remission eligibility starts at BMI over 25. Patients may not raise symptoms they put down to shift work, so ask.</p></div>
+    <div class="colleague"><b>Look after your heart too</b><p>Diabetes and high blood pressure often go together. Read our <a href="high-blood-pressure-2026.html">blood pressure guide and videos</a>. Feeling the strain of living with a long-term condition? Our <a href="mental-health-guide.html">mental health guide</a> lists free support.</p></div>
 
     <aside class="convo" aria-labelledby="convo-h"><div class="convo-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M20 9h1a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-1v3l-3-3h-5"/></svg></div><div><h2 id="convo-h">Join the conversation</h2><p>What helps you or your family keep blood sugar in check, especially at parties and on long shifts? Share it and we may include it (without your name) in a future post. We read every message.</p><div class="actions"><a class="btn btn-gold" href="https://www.tiktok.com/@ihpnuk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6z"/></svg> Message us on TikTok<span class="sr"> (opens in new tab)</span></a><a class="btn btn-outline dark" href="https://www.instagram.com/ihpnuk/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.6a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6z"/></svg> Message us on Instagram<span class="sr"> (opens in new tab)</span></a><a class="btn btn-outline dark" href="mailto:ihpnuk@outlook.com?subject=Type%202%20diabetes%20guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.4V17h16V7.4l-8 5.3-8-5.3zM5.6 7 12 11.2 18.4 7H5.6z"/></svg> Email us</a></div><p class="convo-mail">or write to <a href="mailto:ihpnuk@outlook.com">ihpnuk@outlook.com</a></p></div></aside>
     <h2 class="sub" id="further">Further reading</h2>
-    <ul class="mini-links"><li><a href="https://www.nhs.uk/conditions/type-2-diabetes/" target="_blank" rel="noopener">NHS website: Type 2 diabetes<span class="sr"> (opens in new tab)</span></a></li><li><a href="https://www.nhs.uk/conditions/type-2-diabetes/symptoms/" target="_blank" rel="noopener">NHS website: Symptoms and diagnosis<span class="sr"> (opens in new tab)</span></a></li><li><a href="https://www.nhs.uk/conditions/type-2-diabetes/treatment/" target="_blank" rel="noopener">NHS website: Treatment<span class="sr"> (opens in new tab)</span></a></li><li><a href="https://www.nhs.uk/conditions/overweight-and-obesity/" target="_blank" rel="noopener">NHS website: Overweight and obesity (BMI)<span class="sr"> (opens in new tab)</span></a></li><li><a href="https://www.england.nhs.uk/diabetes/diabetes-prevention/" target="_blank" rel="noopener">NHS England: Healthier You programme<span class="sr"> (opens in new tab)</span></a></li><li><a href="https://www.england.nhs.uk/diabetes/treatment-care/diabetes-remission/" target="_blank" rel="noopener">NHS England: Path to Remission<span class="sr"> (opens in new tab)</span></a></li><li><a href="https://www.diabetes.org.uk/about-diabetes/type-2-diabetes/diabetes-risk-factors" target="_blank" rel="noopener">Diabetes UK: Risk factors<span class="sr"> (opens in new tab)</span></a></li><li><a href="https://www.diabetes.org.uk/about-diabetes/type-2-diabetes/prediabetes" target="_blank" rel="noopener">Diabetes UK: Prediabetes<span class="sr"> (opens in new tab)</span></a></li><li><a href="https://www.diabetes.org.uk/about-us/about-the-charity/our-strategy/statistics" target="_blank" rel="noopener">Diabetes UK: Diabetes statistics<span class="sr"> (opens in new tab)</span></a></li></ul>
+    <ul class="mini-links"><li><a href="https://www.nhs.uk/conditions/type-2-diabetes/" target="_blank" rel="noopener">NHS website: Type 2 diabetes<span class="sr"> (opens in new tab)</span></a></li><li><a href="https://www.nhs.uk/conditions/type-2-diabetes/symptoms/" target="_blank" rel="noopener">NHS website: Symptoms and diagnosis<span class="sr"> (opens in new tab)</span></a></li><li><a href="https://www.nhs.uk/conditions/type-2-diabetes/treatment/" target="_blank" rel="noopener">NHS website: Treatment<span class="sr"> (opens in new tab)</span></a></li><li><a href="https://www.nhs.uk/conditions/overweight-and-obesity/" target="_blank" rel="noopener">NHS website: Overweight and obesity (BMI)<span class="sr"> (opens in new tab)</span></a></li><li><a href="https://www.england.nhs.uk/diabetes/diabetes-prevention/" target="_blank" rel="noopener">NHS England: Healthier You programme<span class="sr"> (opens in new tab)</span></a></li><li><a href="https://www.england.nhs.uk/diabetes/treatment-care/diabetes-remission/" target="_blank" rel="noopener">NHS England: Path to Remission<span class="sr"> (opens in new tab)</span></a></li><li><a href="https://www.diabetes.org.uk/about-diabetes/type-2-diabetes/diabetes-risk-factors" target="_blank" rel="noopener">Diabetes UK: Risk factors<span class="sr"> (opens in new tab)</span></a></li><li><a href="https://www.diabetes.org.uk/about-diabetes/type-2-diabetes/prediabetes" target="_blank" rel="noopener">Diabetes UK: Prediabetes<span class="sr"> (opens in new tab)</span></a></li><li><a href="https://www.diabetes.org.uk/about-us/about-the-charity/our-strategy/statistics" target="_blank" rel="noopener">Diabetes UK: Diabetes statistics<span class="sr"> (opens in new tab)</span></a></li><li><a href="https://www.nhs.uk/conditions/low-blood-sugar-hypoglycaemia/" target="_blank" rel="noopener">NHS website: Low blood sugar<span class="sr"> (opens in new tab)</span></a></li><li><a href="https://www.nhs.uk/conditions/high-blood-sugar-hyperglycaemia/" target="_blank" rel="noopener">NHS website: High blood sugar<span class="sr"> (opens in new tab)</span></a></li><li><a href="https://www.nhs.uk/conditions/gestational-diabetes/" target="_blank" rel="noopener">NHS website: Gestational diabetes<span class="sr"> (opens in new tab)</span></a></li></ul>
     <p class="g-note"><strong>This guide is general health information, not medical advice.</strong> If you&rsquo;re worried about diabetes, speak to your GP or pharmacist. The wording is our own and is not written or endorsed by the NHS or Diabetes UK; see the further reading above (facts checked 10 December 2026). People in the photos are models in stock images (Pexels), not members. <span id="reviewed" class="pending">Awaiting a health check by a qualified IHPN-UK member.</span></p>
   </div>
 </section>
