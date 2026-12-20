@@ -70,6 +70,26 @@
  ]
 }
 </script>
+<style>
+#newsletters,#member-spotlight{scroll-margin-top:100px}
+.ip-feature{display:grid;grid-template-columns:minmax(180px,29%) 1fr;align-items:center;padding:0;overflow:hidden;color:var(--ink)}
+.ip-feature img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block}
+.ip-copy{padding:clamp(22px,3vw,36px)}#member-spotlight .ip-copy strong{color:var(--ink)}#member-spotlight:is(section > div > article:first-child){border-top-width:5px}
+.ip-copy .eyebrow{color:var(--gold-deep)}
+.ip-copy h2,.ip-copy h3{color:var(--green);font-size:clamp(1.8rem,4vw,2.7rem);margin:0 0 6px}
+.ip-copy p{color:var(--muted);margin:0 0 16px}
+.ip-copy blockquote{margin:20px 0 24px;font:italic 600 clamp(1.1rem,2.2vw,1.45rem)/1.42 'Playfair Display',Georgia,serif}
+.ip-links{display:flex;align-items:center;flex-wrap:wrap;gap:16px}
+.ip-links a:not(.btn){color:var(--green);text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.ip-links a:hover{color:var(--gold-deep)}
+.ip-links .btn:hover{color:var(--green-ink)}
+.card.ip-current{border-top-width:5px;display:grid;grid-template-columns:minmax(180px,26%) 1fr;align-items:center;gap:clamp(24px,4vw,52px);margin:0 0 30px}
+.ip-current img{width:100%;height:auto;box-shadow:var(--shadow);border-radius:6px}
+.ip-current h3{font-size:clamp(1.9rem,4vw,2.7rem);margin:12px 0}
+.ip-current strong:not(p strong){color:var(--gold-deep)}.ip-label{display:inline-block;background:var(--gold);color:var(--green-ink);font-size:.78rem;letter-spacing:.12em;font-weight:800;text-transform:uppercase;padding:5px 12px;border-radius:4px;margin-right:10px}
+.ip-prev{margin:48px 0 22px;border-top:1px solid var(--line);padding-top:30px}
+@media(max-width:700px){.card.ip-current{padding:20px;grid-template-columns:minmax(0,1fr)}.ip-current .apply-actions a,.ip-links a.btn{white-space:normal;max-width:100%;text-align:center}.ip-copy .note{padding:14px 16px}.ip-copy .eyebrow{font-size:.71rem;letter-spacing:.08em}.ip-current,.ip-feature{grid-template-columns:1fr}.ip-current img{max-width:190px;margin:auto;display:block}.ip-feature img{height:clamp(245px,72vw,340px);object-position:50% 35%}.ip-links{gap:14px}.ip-label{display:table;margin-bottom:10px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -88,7 +108,7 @@
 <section class="page-hero"><div class="wrap">
   <span class="eyebrow">News</span>
   <h1>News and newsletters</h1>
-  <p>The latest from the Igbo Healthcare Professionals Network: announcements, events and our regular newsletter.</p>
+  <p>The latest from the Igbo Healthcare Professionals Network: announcements, events and our regular newsletter.</p><a class="btn btn-gold" href="#newsletters">Latest newsletter &amp; previous editions &darr;</a>
 </div></section>
 
 <section id="events">
@@ -262,7 +282,7 @@
   </div>
 </section>
 
-<section class="section-alt">
+<section class="section-alt" id="newsletters">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Newsletters</span>
@@ -270,7 +290,23 @@
       <h2>Newsletter archive</h2>
       <p>Every edition of the IHPN-UK newsletter, to read online or download.</p>
     </div>
-    <article class="card nl-archive">
+    <article class="card ip-current">
+<a href="christmas-2026.pdf"><img src="christmas-cover.jpg" alt="Read the IHPN-UK Christmas issue" width="760" height="1075" loading="lazy"></a>
+<div><span class="ip-label">Latest edition</span> <strong>Issue 2 &nbsp;&middot;&nbsp; December 2026</strong>
+<h3>Christmas Special</h3>
+<p><strong>Looking after ourselves, growing together</strong></p>
+<p>Meet clinical researcher <a href="#member-spotlight">Nkiruka Okoro</a>, revisit our first wellness and resilience talk and explore practical advice on winter health, revalidation and job applications.</p>
+<div class="apply-actions"><a class="btn btn-gold" href="christmas-2026.pdf">Read online</a><a class="btn btn-outline dark" href="christmas-2026.pdf" download>Download PDF (25.7 MB)</a></div></div></article>
+<article class="card ip-feature" id="member-spotlight">
+<img src="nkiruka-okoro.jpg" alt="Nkiruka Okoro" width="493" height="654" loading="lazy">
+<div class="ip-copy"><span class="eyebrow">Member spotlight &nbsp;&bull;&nbsp; Christmas 2026</span>
+<h3>Meet Nkiruka Okoro</h3>
+<p><strong>Clinical researcher and certified diabetes educator</strong></p>
+<blockquote class="note">&ldquo;The ultimate goal is not simply to improve glucose numbers, but to improve the lives of the people behind those numbers.&rdquo;</blockquote>
+<p>How do you adapt a favourite family meal while keeping the foods that matter to you? IHPN-UK member Nkiruka shares how she helps people make diabetes care fit everyday life.</p>
+<div class="ip-links"><a class="btn btn-gold" href="christmas-2026.pdf#page=3">Read the interview (pp. 3&ndash;4)</a><a href="membership.html">Join IHPN-UK &rarr;</a></div></div></article>
+<h3 class="ip-prev">Previous editions</h3>
+<article class="card nl-archive">
       <a class="nl-archive-cover" href="newsletters/bhm-2026.html"><img src="assets/newsletter/bhm-2026-cover.jpg" alt="Cover of the IHPN-UK Black History Month 2026 newsletter" width="640" height="905" loading="lazy"></a>
       <div>
         <span class="eyebrow" style="color:var(--gold-deep)">Issue 1 &bull; October 2026</span>
